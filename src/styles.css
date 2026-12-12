@@ -168,7 +168,13 @@
 }
 
 /* Glossary */
-#glossary-view table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:start;font-size:var(--text-body);line-height:var(--body-leading)}
+#glossary-view table{
+  --text-body:.9375rem;
+  --text-secondary:.875rem;
+  --text-caption:.8125rem;
+  border-collapse:collapse;width:100%;table-layout:fixed;text-align:start;
+  font-size:var(--text-body);line-height:var(--body-leading)
+}
 #glossary-view :is(th,td){vertical-align:top;text-align:start;padding:1.25rem .875rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 #glossary-view tr>:first-child{padding-inline-start:0}
 #glossary-view tr>:last-child{padding-inline-end:0}
@@ -176,7 +182,7 @@
 #glossary-view thead th:first-child{width:24%}
 #glossary-view thead th:nth-child(3){width:17%}
 #glossary-view thead th:last-child{width:15%}
-.glossary-row th{font-size:1.0625rem;line-height:1.45;font-weight:550}
+.glossary-row th{font-size:1rem;line-height:1.45;font-weight:550}
 .glossary-row th a{display:inline-block;color:var(--black);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:.2em;text-decoration-thickness:1px;text-wrap:pretty}
 .glossary-row .badges{margin:0}
 .term-meta,.term-connections{font-size:var(--text-caption);font-weight:400;line-height:1.5;color:var(--muted)}
@@ -192,6 +198,6 @@
   .glossary-row{display:grid;grid-template-columns:1fr auto;align-items:start;gap:12px 16px;padding-block:20px;border-bottom:1px solid var(--line)}
   #glossary-view .glossary-row>:is(th,td){padding:0;border:0;min-width:0}
   .glossary-row th,.glossary-row .definition{grid-column:1/-1}
-  .glossary-row th{font-size:var(--text-heading)}
+  .glossary-row th{font-size:1.0625rem}
   .glossary-row .badges{max-width:9rem;justify-content:end}
 }
