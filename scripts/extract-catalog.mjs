@@ -7,9 +7,8 @@ const sections = [
   ['## Core: application', 'Foundation'],
   ['## Core: requests', 'Requests & data'],
   ['## Core: work', 'Capabilities'],
-  ['## Every entry', 'Official packages'],
+  ['## Selected official packages', 'Official packages'],
   ['## Official tools', 'Frontend & tools'],
-  ['### Starter choices', 'Starter kits'],
   ['## Official hosted', 'Products'],
   ['## Community ecosystem', 'Community & integrations'],
 ];
@@ -19,7 +18,7 @@ for (const line of markdown.split('\n')) {
   if (line.startsWith('##')) group = sections.find(([prefix]) => line.startsWith(prefix))?.[1] || '';
   if (!group || !line.startsWith('| ') || line.includes('| ---')) continue;
   const cells = line.split('|').slice(1, -1).map(clean);
-  if (['Term', 'Package', 'Name', 'Starter', 'Product'].includes(cells[0])) continue;
+  if (['Term', 'Package', 'Name', 'Product'].includes(cells[0])) continue;
   const sources = [...line.matchAll(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g)].map(m => ({ label: m[1], url: m[2] }));
   if (!sources.length) throw new Error(`Missing source: ${cells[0]}`);
   const hasClassification = ['Official packages', 'Frontend & tools'].includes(group);

@@ -168,9 +168,9 @@ export function createWorkshop(){
 
   const bounds=new Box3().setFromObject(root),center=bounds.getCenter(new Vector3());
   root.position.sub(center);bounds.translate(center.clone().negate());
-  const connectionInk=ownMaterial(new LineDashedMaterial({color:'#738d64',dashSize:.18,gapSize:.12,depthTest:false,transparent:true,opacity:.9}));
-  const requestInk=ownMaterial(new LineBasicMaterial({color:'#c5533b',depthTest:false}));
-  const arrowInk=ownMaterial(new MeshBasicMaterial({color:'#c5533b',depthTest:false}));
+  const connectionInk=ownMaterial(new LineDashedMaterial({color:'#005335',dashSize:.18,gapSize:.12,depthTest:false,transparent:true,opacity:.9}));
+  const requestInk=ownMaterial(new LineBasicMaterial({color:'#f53003',depthTest:false}));
+  const arrowInk=ownMaterial(new MeshBasicMaterial({color:'#f53003',depthTest:false}));
   let connectionTerm='',routeIds=[];
   function drawConnections(){
     clearLines(links);
@@ -193,14 +193,14 @@ export function createWorkshop(){
   function setState(machine,state){
     if(machine.state===state)return;machine.state=state;
     const accent=new Color(machine.color);
-    const color=state==='selected'?accent:state==='related'?new Color('#ffffff').lerp(accent,.48):state==='hover'?new Color('#ffffff').lerp(accent,.68):new Color('#f7f8f9');
+    const color=state==='selected'?accent:state==='related'?new Color('#ffffff').lerp(accent,.68):state==='hover'?new Color('#ffffff').lerp(accent,.9):new Color('#f7f8f9');
     machine.material.color.copy(color);
   }
   return {
     root,machines,machineById,pickables,hitTargets,bounds,center,
     setState,
     setExploded(value){exploded=value;positionMachines();drawConnections();},
-    setConnections(term,ids=[]){connectionTerm=term;routeIds=ids;connectionInk.color.set(machineById.get(term)?.color||'#738d64');drawConnections();},
+    setConnections(term,ids=[]){connectionTerm=term;routeIds=ids;connectionInk.color.set(machineById.get(term)?.color||'#005335');drawConnections();},
     anchor(machine){return machine.anchor.clone().sub(center);},
     dispose(){for(const geometry of resources.geometries)geometry.dispose();for(const material of resources.materials)material.dispose();},
   };

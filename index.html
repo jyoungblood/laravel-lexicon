@@ -25,21 +25,17 @@
     <section id="explorer" class="explorer" aria-label="Laravel ecosystem explorer">
       <div id="map-view">
         <h2 class="sr-only">Application map</h2>
-        <div class="workspace">
-          <div class="map-column">
-            <div id="walkthrough" class="walkthrough" hidden></div>
-            <div class="map-canvas" id="map-canvas" tabindex="0" role="region" aria-label="Laravel workshop. Drag or use arrow keys to rotate. Hold Cmd or Shift and scroll, or pinch, to zoom. Plus and minus zoom; Home resets. Select a machine or its label for details.">
-              <div id="diagram" class="diagram"></div>
-              <div class="camera-controls" aria-label="Zoom controls">
-                <button type="button" data-camera="in" aria-label="Zoom in">+</button>
-                <button type="button" data-camera="out" aria-label="Zoom out">−</button>
-              </div>
-            </div>
-            <p id="map-unavailable" class="map-unavailable" role="status" hidden>3D unavailable. Showing the concept list.</p>
-            <div id="layer-list" class="layer-list" aria-label="Workshop concepts"></div>
+        <div id="walkthrough" class="walkthrough" hidden></div>
+        <div class="map-canvas" id="map-canvas" tabindex="0" role="region" aria-label="Laravel workshop. Drag or use arrow keys to rotate. Hold Cmd or Shift and scroll, or pinch, to zoom. Plus and minus zoom; Home resets. Select a machine or its label for details.">
+          <div id="diagram" class="diagram"></div>
+          <div class="camera-controls" aria-label="Zoom controls">
+            <button type="button" data-camera="in" aria-label="Zoom in">+</button>
+            <button type="button" data-camera="out" aria-label="Zoom out">−</button>
           </div>
-          <aside id="map-details" class="details" aria-label="Selected concept"></aside>
         </div>
+        <p id="map-unavailable" class="map-unavailable" role="status" hidden>3D unavailable. Showing the concept list.</p>
+        <div id="layer-list" class="layer-list" aria-label="Workshop concepts"></div>
+        <aside id="map-details" class="details" aria-label="Selected concept"></aside>
       </div>
 
       <div id="glossary-view">
@@ -63,7 +59,6 @@
               <th scope="col">What it does</th>
               <th scope="col">Provider</th>
               <th scope="col">Included?</th>
-              <th scope="col">Docs</th>
             </tr>
           </thead>
           <tbody id="glossary-rows"></tbody>
@@ -76,8 +71,8 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer wrap"><p>Independent guide · Laravel PHP 13.x</p><p>Checked Dec 7, 2026</p><a href="/docs/ecosystem-research.md">Sources</a></footer>
   <div class="sr-only" role="status" id="announcement"></div>
   <noscript><p class="wrap">The interactive guide needs JavaScript. Read the <a href="/docs/ecosystem-research.md">complete sourced reference</a>.</p></noscript>
+  <footer class="site-footer wrap"></footer>
 </body>
 </html>

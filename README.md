@@ -23,7 +23,7 @@ Example: **request → route → controller → model → view → response**. M
 
 ## Explore further
 
-An interactive isometric application map, a step-by-step request walkthrough, and a searchable glossary of 192 entries. Map selection, search, and filters are shareable through the page URL. The browser title shows “Laravel Lexicon” unless a valid `term` is present, as in “Storage | Laravel Lexicon”. The glossary shows definitions, usage notes, providers, availability, and docs links directly in the table.
+An interactive isometric application map, a step-by-step request walkthrough, and a searchable glossary of 125 entries. Select a concept to see its details below the full-width map. Exploring and filtering leave the address bar unchanged. Opening a link with a valid `term` adds the concept to the browser title, as in “Storage | Laravel Lexicon”. The glossary starts with Laravel as the provider. Select “All providers” to see the full catalog. Code examples appear in the map details. Each title links to its primary documentation.
 
 The default exploration is **The Workshop**: 61 selectable concepts arranged as grey, outlined machinery on a white drafting surface. Exploded stacks show dependencies and conceptual relationships. Callouts identify the machines; selection reveals definitions, code locations, related pieces, and documentation. Color appears on interaction. Use “Follow a request” in the header to trace an example through the scene. The [original Cube](_ref/README.md) is archived separately.
 
@@ -33,7 +33,7 @@ Drag to rotate. Hold Cmd or Shift while scrolling to zoom, or use pinch / the ve
 - [Experience, visual direction, and content model](docs/guide-blueprint.md)
 - [Workshop layout, visual model, and implementation notes](docs/the-workshop.md)
 
-The proposed first release focuses on Laravel PHP 13.x. Other language frameworks are identified separately. Research checked December 7, 2026.
+The glossary focuses on Laravel PHP 13.x. It covers core concepts, tools for common tasks, and selected community packages. Research checked December 7, 2026.
 
 ## Run locally
 

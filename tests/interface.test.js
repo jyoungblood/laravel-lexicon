@@ -5,7 +5,7 @@ import { parseHTML } from 'linkedom';
 import { catalog } from '../src/catalog.js';
 import { nodes } from '../src/workshop/layout.js';
 
-test('map, search, filters, request steps, history, and details work together',async()=>{
+test('map, filters, and request steps stay local while existing links restore state',async()=>{
   const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
   const {window,document}=parseHTML(html);
   document.querySelector('#map-canvas').getBoundingClientRect=()=>({left:0,top:0,width:800,height:600});
@@ -20,7 +20,7 @@ test('map, search, filters, request steps, history, and details work together',a
     set(value){for(const option of this.querySelectorAll('option')){if((option.getAttribute('value')??option.textContent)===value)option.setAttribute('selected','');else option.removeAttribute('selected');}},
   });
   const location=new URL('http://localhost:5173/');
-  const history={pushState(_a,_b,path){location.href=new URL(path,location).href;},replaceState(_a,_b,path){location.href=new URL(path,location).href;}};
+  const history={pushState(){assert.fail('Unexpected history entry');},replaceState(){assert.fail('Unexpected URL replacement');}};
   Object.assign(globalThis,{document,window,location,history,matchMedia:()=>({matches:false})});
   await import('../src/app.js');
   const $=selector=>document.querySelector(selector);
@@ -31,16 +31,29 @@ test('map, search, filters, request steps, history, and details work together',a
   assert.equal(document.querySelectorAll('#layer-list [data-select]').length,nodes.length);
   assert.equal(document.querySelectorAll('[data-mode]').length,0);
   assert.equal(document.querySelectorAll('[role="tooltip"]').length,0);
-  assert.match($('#map-details').textContent,/Eloquent/);
+  assert.equal($('#map-detail-title').textContent,'Container');
+  assert.equal($('#list-container').getAttribute('aria-pressed'),'true');
   assert.equal(document.title,'Laravel Lexicon');
   assert.equal($('.wordmark').textContent,'Laravel Lexicon');
   assert.ok($('.site-header #request-toggle'));
   assert.equal($('.site-header a:not(.wordmark), .map-toolbar, .visualizer-switch, #glossary-details'),null);
   assert.equal($('#glossary-rows button'),null);
+  assert.equal(document.querySelectorAll('#glossary-view thead th').length,4);
+  const laravel=catalog.filter(item=>item.provider==='Laravel');
+  assert.equal($('#provider-filter').value,'Laravel');
+  assert.equal(document.querySelectorAll('.glossary-row').length,laravel.length);
+  for(const item of laravel) assert.ok(document.getElementById('row-'+item.id));
+  $('#provider-filter').value='';
+  $('#provider-filter').dispatchEvent(new window.Event('change',{bubbles:true}));
+  assert.equal($('#glossary-rows code, #glossary-rows pre, #glossary-rows a svg, #map-detail-title a svg'),null);
   for(const item of catalog) {
     const row=document.getElementById('row-'+item.id);
     assert.ok(row.textContent.includes(item.summary),item.name);
-    assert.deepEqual([...row.querySelectorAll('a')].map(link=>link.getAttribute('href')),item.sources.map(s=>s.url));
+    assert.equal(row.children.length,4);
+    assert.equal(row.querySelectorAll('a').length,1);
+    const title=row.querySelector('th a');
+    assert.equal(title.textContent,item.name);
+    assert.equal(title.getAttribute('href'),item.sources[0].url);
   }
   for(const search of ['?q=test','?term=','?term=unknown','?mode=request&step=3','']) {
     location.search=search;
@@ -48,14 +61,30 @@ test('map, search, filters, request steps, history, and details work together',a
     assert.equal(document.title,'Laravel Lexicon',search);
   }
   click('#list-eloquent');
-  assert.equal(document.title,'Eloquent | Laravel Lexicon');
+  assert.equal(document.title,'Laravel Lexicon');
+  assert.equal(location.search,'');
+  assert.equal($('#map-canvas').parentElement,$('#map-view'));
+  assert.equal($('#map-view').lastElementChild,$('#map-details'));
+  assert.equal($('#map-details [data-share]'),null);
+  assert.doesNotMatch($('#map-details').textContent,/Copy link/);
+  click('#list-services');
+  assert.equal($('#map-detail-title').textContent,'Services');
+  assert.match($('.detail-summary').textContent,/organize a job/);
+  assert.match($('.detail-usage').textContent,/reusable business logic/);
+  assert.match($('.code-example').textContent,/placeOrder/);
+  assert.ok($('.relationships button[data-select="controllers"]'));
+  const titleLink=$('#map-detail-title a');
+  assert.equal(titleLink.getAttribute('href'),$('#row-services th a').getAttribute('href'));
+  assert.equal(document.querySelectorAll('#map-details a').length,1);
+  assert.ok($('.detail-title-row > .badges'));
+  assert.equal($('#map-details [data-close-detail]'),null);
   $('#search').value='storage';
   $('#search').dispatchEvent(new window.Event('input',{bubbles:true}));
-  assert.equal(location.searchParams.get('term'),'eloquent');
+  assert.equal(location.search,'');
   click('#list-storage');
-  assert.equal(document.title,'Storage | Laravel Lexicon');
+  assert.equal(document.title,'Laravel Lexicon');
   assert.match($('#map-details').textContent,/Read and write files/);
-  assert.match(location.search,/term=storage/);
+  assert.equal(location.search,'');
   assert.equal($('#list-storage').getAttribute('aria-pressed'),'true');
   assert.equal(document.querySelectorAll('#layer-list [data-select]').length,nodes.length);
   click('#map-details [data-select="media-library"]');
@@ -73,15 +102,16 @@ test('map, search, filters, request steps, history, and details work together',a
   assert.equal(document.querySelectorAll('.glossary-row').length,1);
   $('#search').value='';
   $('#search').dispatchEvent(new window.Event('input',{bubbles:true}));
-  assert.ok(document.querySelectorAll('.glossary-row').length>=190);
+  assert.equal(document.querySelectorAll('.glossary-row').length,laravel.length);
   $('#group-filter').value='Official packages';
   $('#group-filter').dispatchEvent(new window.Event('change',{bubbles:true}));
-  assert.equal(document.querySelectorAll('.glossary-row').length,24);
+  assert.equal(document.querySelectorAll('.glossary-row').length,laravel.filter(item=>item.group==='Official packages').length);
   assert.match($('#row-horizon').textContent,/Requires Redis-backed/);
   $('#search').value='zzzz-no-such-thing';
   $('#search').dispatchEvent(new window.Event('input',{bubbles:true}));
   assert.equal($('#empty-state').hidden,false);
   click('[data-clear]');
+  assert.equal(document.querySelectorAll('.glossary-row').length,catalog.length);
   click('#request-toggle');
   assert.equal($('#request-toggle').getAttribute('aria-pressed'),'true');
   assert.match($('#walkthrough').textContent,/A request comes in/);
@@ -95,8 +125,11 @@ test('map, search, filters, request steps, history, and details work together',a
   click('#request-toggle');
   assert.equal($('#walkthrough').hidden,true);
   assert.equal(document.querySelectorAll('#layer-list [data-select]').length,nodes.length);
-  click('#map-details [data-close-detail]');
+  const escape=new window.Event('keydown');
+  escape.key='Escape';
+  document.dispatchEvent(escape);
   assert.equal($('#map-details').textContent,'');
+  assert.equal(location.search,'');
   assert.equal(document.title,'Laravel Lexicon');
   location.search='?view=glossary&term=horizon&q=Horizon';
   window.dispatchEvent(new window.Event('popstate'));
@@ -105,6 +138,10 @@ test('map, search, filters, request steps, history, and details work together',a
   assert.equal(document.title,'Horizon | Laravel Lexicon');
   assert.match($('#map-details').textContent,/Horizon/);
   assert.equal($('#search').value,'Horizon');
+  click('#list-storage');
+  assert.equal(location.search,'?view=glossary&term=horizon&q=Horizon');
+  assert.equal(document.title,'Laravel Lexicon');
+  assert.match($('#map-details').textContent,/Read and write files/);
   assert.equal($('#map-canvas').hidden,true,'WebGL-unavailable devices use the accessible layer list');
   assert.equal($('#layer-list').hidden,false);
   assert.equal($('#map-unavailable').hidden,false);

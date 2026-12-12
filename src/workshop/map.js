@@ -95,7 +95,7 @@ export function createMap({viewport,host,byId,onSelect,onUnavailable}){
   }
   const pointers=new Map();let moved=false,cancelled=false;
   function down(event){
-    if(event.button>0)return;viewport.focus({preventScroll:true});
+    if(event.button>0)return;
     if(!pointers.size){moved=false;cancelled=false;}pointers.set(event.pointerId,[event.clientX,event.clientY]);
     if(pointers.size>1)moved=true;
   }

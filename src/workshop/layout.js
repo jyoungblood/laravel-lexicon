@@ -1,13 +1,13 @@
 // This exploration owns its layout and relationships. The frozen Cube does not import it.
 export const zones = [
-  { id:'requests', name:'Requests', color:'#78a7c4', x:-8, z:4, w:7, d:6 },
-  { id:'logic', name:'Application code', color:'#81aaa6', x:0, z:4, w:7, d:6 },
-  { id:'data', name:'Data', color:'#a8b96e', x:8, z:4, w:7, d:6 },
-  { id:'interface', name:'Views & responses', color:'#b19acb', x:-8, z:-3.7, w:7, d:6.6 },
-  { id:'background', name:'Background work', color:'#d5ad6e', x:0, z:-3.7, w:7, d:6.6 },
-  { id:'storage', name:'Files & integrations', color:'#83b4ad', x:8, z:-3.7, w:7, d:6.6 },
-  { id:'foundation', name:'Foundation', color:'#93ad9b' },
-  { id:'tools', name:'Tools', color:'#b59f8b' },
+  { id:'requests', name:'Requests', color:'#2c87d8', x:-8, z:4, w:7, d:6 },
+  { id:'logic', name:'Application code', color:'#f53003', x:0, z:4, w:7, d:6 },
+  { id:'data', name:'Data', color:'#00aa70', x:8, z:4, w:7, d:6 },
+  { id:'interface', name:'Views & responses', color:'#f0acb9', x:-8, z:-3.7, w:7, d:6.6 },
+  { id:'background', name:'Background work', color:'#f59201', x:0, z:-3.7, w:7, d:6.6 },
+  { id:'storage', name:'Files & integrations', color:'#00abc6', x:8, z:-3.7, w:7, d:6.6 },
+  { id:'foundation', name:'Foundation', color:'#5677e5' },
+  { id:'tools', name:'Tools', color:'#ff6877' },
 ];
 
 // y is the bottom of a machine. Lift separates a dependent piece from its support.

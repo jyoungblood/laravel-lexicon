@@ -4,7 +4,7 @@ export default [
     "name": "Laravel PHP",
     "group": "Foundation",
     "classification": "",
-    "summary": "A framework that organizes server code and supplies common application features.",
+    "summary": "The PHP framework installed as laravel/framework. Its components use the Illuminate namespace.",
     "note": "",
     "sources": [
       {
@@ -40,32 +40,6 @@ export default [
     ]
   },
   {
-    "name": "laravel/framework / Illuminate",
-    "group": "Foundation",
-    "classification": "",
-    "summary": "The framework dependency; Illuminate is the namespace used by its components.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Facades",
-        "url": "https://laravel.com/php/docs/13.x/facades"
-      }
-    ]
-  },
-  {
-    "name": "laravel/laravel",
-    "group": "Foundation",
-    "classification": "",
-    "summary": "The application skeleton you customize; distinct from framework source.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Skeleton",
-        "url": "https://github.com/laravel/laravel/blob/13.x/composer.json"
-      }
-    ]
-  },
-  {
     "name": "public/index.php",
     "group": "Foundation",
     "classification": "",
@@ -83,19 +57,6 @@ export default [
     "group": "Foundation",
     "classification": "",
     "summary": "Creates/configures the application and its HTTP entry behavior.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Lifecycle",
-        "url": "https://laravel.com/php/docs/13.x/lifecycle"
-      }
-    ]
-  },
-  {
-    "name": "HTTP / console kernel",
-    "group": "Foundation",
-    "classification": "",
-    "summary": "Runs the framework's request or command pipeline.",
     "note": "",
     "sources": [
       {
@@ -147,7 +108,7 @@ export default [
     "name": "Binding",
     "group": "Foundation",
     "classification": "",
-    "summary": "Tells the container which implementation to supply, particularly for an interface.",
+    "summary": "Tells the container which implementation to supply. A singleton reuses one instance. A scoped binding resets it for each request or job.",
     "note": "",
     "sources": [
       {
@@ -157,36 +118,10 @@ export default [
     ]
   },
   {
-    "name": "Singleton / scoped binding",
-    "group": "Foundation",
-    "classification": "",
-    "summary": "Controls how long a resolved instance is reused. Scoped instances reset between request/job lifecycles.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Container",
-        "url": "https://laravel.com/php/docs/13.x/container#binding-basics"
-      }
-    ]
-  },
-  {
     "name": "Service provider",
     "group": "Foundation",
     "classification": "",
     "summary": "Registers and boots services. Application providers are listed in bootstrap/providers.php.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Providers",
-        "url": "https://laravel.com/php/docs/13.x/providers"
-      }
-    ]
-  },
-  {
-    "name": "register / boot",
-    "group": "Foundation",
-    "classification": "",
-    "summary": "Register container bindings first; boot integrations after providers have registered.",
     "note": "",
     "sources": [
       {
@@ -287,88 +222,10 @@ export default [
     ]
   },
   {
-    "name": "routes/",
-    "group": "Foundation",
-    "classification": "",
-    "summary": "Web/console route definitions; additional route files depend on installed features.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Structure",
-        "url": "https://laravel.com/php/docs/13.x/structure"
-      }
-    ]
-  },
-  {
     "name": "resources/",
     "group": "Foundation",
     "classification": "",
     "summary": "Editable templates, CSS, and JavaScript sources.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Structure",
-        "url": "https://laravel.com/php/docs/13.x/structure"
-      }
-    ]
-  },
-  {
-    "name": "database/",
-    "group": "Foundation",
-    "classification": "",
-    "summary": "Migrations, factories, and seeders.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Structure",
-        "url": "https://laravel.com/php/docs/13.x/structure"
-      }
-    ]
-  },
-  {
-    "name": "public/",
-    "group": "Foundation",
-    "classification": "",
-    "summary": "Public web entry and assets; the web server should serve this directory.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Structure",
-        "url": "https://laravel.com/php/docs/13.x/structure"
-      }
-    ]
-  },
-  {
-    "name": "storage/",
-    "group": "Foundation",
-    "classification": "",
-    "summary": "Generated files, logs, caches, and application files.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Structure",
-        "url": "https://laravel.com/php/docs/13.x/structure"
-      }
-    ]
-  },
-  {
-    "name": "tests/",
-    "group": "Foundation",
-    "classification": "",
-    "summary": "Application tests.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Structure",
-        "url": "https://laravel.com/php/docs/13.x/structure"
-      }
-    ]
-  },
-  {
-    "name": "vendor/",
-    "group": "Foundation",
-    "classification": "",
-    "summary": "Composer-managed dependencies.",
     "note": "",
     "sources": [
       {
@@ -433,7 +290,7 @@ export default [
     "name": "Controller",
     "group": "Requests & data",
     "classification": "",
-    "summary": "Groups request handlers, such as showing or saving a sandwich.",
+    "summary": "Groups request handlers, such as showing or saving a post.",
     "note": "",
     "sources": [
       {
@@ -615,7 +472,7 @@ export default [
     "name": "Pivot table / many-to-many",
     "group": "Requests & data",
     "classification": "",
-    "summary": "Connects many records on both sides, such as sandwiches and ingredients.",
+    "summary": "Links records in a many-to-many relationship, such as users and roles.",
     "note": "",
     "sources": [
       {
@@ -647,19 +504,6 @@ export default [
       {
         "label": "Relationships",
         "url": "https://laravel.com/php/docs/13.x/eloquent-relationships#eager-loading"
-      }
-    ]
-  },
-  {
-    "name": "Scope / observer / soft delete",
-    "group": "Requests & data",
-    "classification": "",
-    "summary": "Reusable queries, model lifecycle reactions, and recoverable deletion behavior.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Eloquent",
-        "url": "https://laravel.com/php/docs/13.x/eloquent"
       }
     ]
   },
@@ -927,20 +771,7 @@ export default [
     "name": "Search",
     "group": "Capabilities",
     "classification": "",
-    "summary": "Core database full-text/vector APIs; this documentation topic is not a separate laravel/search package.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Search",
-        "url": "https://laravel.com/php/docs/13.x/search"
-      }
-    ]
-  },
-  {
-    "name": "Vector search / embeddings",
-    "group": "Capabilities",
-    "classification": "",
-    "summary": "Searches meaning using numeric representations; documented database requirements and AI SDK apply.",
+    "summary": "Finds matching records with full-text queries or compares vector embeddings for similar meaning.",
     "note": "",
     "sources": [
       {
@@ -1028,19 +859,6 @@ export default [
     ]
   },
   {
-    "name": "Helpers / strings / dates",
-    "group": "Capabilities",
-    "classification": "",
-    "summary": "Common utility operations available throughout the application.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Helpers",
-        "url": "https://laravel.com/php/docs/13.x/helpers"
-      }
-    ]
-  },
-  {
     "name": "Localization",
     "group": "Capabilities",
     "classification": "",
@@ -1109,7 +927,7 @@ export default [
     "name": "Tests / fakes / mocks",
     "group": "Capabilities",
     "classification": "",
-    "summary": "Checks behavior while controlling databases, requests, and external interactions.",
+    "summary": "Tests application behavior with Pest or PHPUnit. Fakes and mocks isolate external interactions.",
     "note": "",
     "sources": [
       {
@@ -1141,32 +959,6 @@ export default [
       {
         "label": "Cashier Paddle",
         "url": "https://laravel.com/php/docs/13.x/cashier-paddle"
-      }
-    ]
-  },
-  {
-    "name": "Dusk",
-    "group": "Official packages",
-    "classification": "Optional dev",
-    "summary": "Browser automation/testing. Current docs recommend Pest browser testing for new projects.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Dusk",
-        "url": "https://laravel.com/php/docs/13.x/dusk"
-      }
-    ]
-  },
-  {
-    "name": "Envoy",
-    "group": "Official packages",
-    "classification": "Optional dev",
-    "summary": "Runs scripted remote-server tasks using Blade-like syntax. Distinct from hosted Envoyer.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Envoy",
-        "url": "https://laravel.com/php/docs/envoy"
       }
     ]
   },
@@ -1210,19 +1002,6 @@ export default [
     ]
   },
   {
-    "name": "Homestead",
-    "group": "Official packages",
-    "classification": "Legacy",
-    "summary": "Vagrant development environment; explicitly no longer actively maintained.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Homestead",
-        "url": "https://laravel.com/php/docs/13.x/homestead"
-      }
-    ]
-  },
-  {
     "name": "Horizon",
     "group": "Official packages",
     "classification": "Optional",
@@ -1232,19 +1011,6 @@ export default [
       {
         "label": "Horizon",
         "url": "https://laravel.com/php/docs/13.x/horizon"
-      }
-    ]
-  },
-  {
-    "name": "Mix",
-    "group": "Official packages",
-    "classification": "Legacy",
-    "summary": "Webpack build wrapper; explicitly no longer actively maintained. Vite replaced it in new apps.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Mix",
-        "url": "https://laravel.com/php/docs/mix"
       }
     ]
   },
@@ -1496,6 +1262,19 @@ export default [
     ]
   },
   {
+    "name": "Starter kits",
+    "group": "Frontend & tools",
+    "classification": "Optional",
+    "summary": "Start with login and registration through Fortify. Choose Livewire or an Inertia frontend with React, Vue, or Svelte.",
+    "note": "",
+    "sources": [
+      {
+        "label": "Starter kits",
+        "url": "https://laravel.com/php/docs/13.x/starter-kits"
+      }
+    ]
+  },
+  {
     "name": "Inertia",
     "group": "Frontend & tools",
     "classification": "Optional framework/adapters",
@@ -1552,49 +1331,10 @@ export default [
     ]
   },
   {
-    "name": "Volt",
-    "group": "Frontend & tools",
-    "classification": "Historical/add-on",
-    "summary": "Single-file Livewire approach. Livewire 4 supports class-based single-file components directly and documents migration from Volt.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Livewire upgrade",
-        "url": "https://livewire.laravel.com/docs/4.x/upgrading#upgrading-volt"
-      }
-    ]
-  },
-  {
-    "name": "Blaze",
-    "group": "Frontend & tools",
-    "classification": "Optional Livewire ecosystem",
-    "summary": "Optimizes Blade component compilation/rendering; separate livewire/blaze package.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Blaze",
-        "url": "https://blazephp.dev/"
-      }
-    ]
-  },
-  {
     "name": "Echo",
     "group": "Frontend & tools",
     "classification": "Optional JS package",
-    "summary": "Browser-side broadcasting subscriptions; pairs with Reverb or another broadcaster.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Broadcasting",
-        "url": "https://laravel.com/php/docs/13.x/broadcasting"
-      }
-    ]
-  },
-  {
-    "name": "Echo React / Vue / Svelte helpers",
-    "group": "Frontend & tools",
-    "classification": "Optional JS integrations",
-    "summary": "Framework-specific wrappers for Echo subscriptions.",
+    "summary": "Subscribes to broadcasts in the browser, including through React, Vue, or Svelte helpers.",
     "note": "",
     "sources": [
       {
@@ -1656,62 +1396,10 @@ export default [
     ]
   },
   {
-    "name": "PAO",
-    "group": "Frontend & tools",
-    "classification": "Included dev tooling",
-    "summary": "Condenses PHP tool output for AI agents, while preserving normal human terminal output.",
-    "note": "",
-    "sources": [
-      {
-        "label": "PAO",
-        "url": "https://github.com/laravel/pao"
-      }
-    ]
-  },
-  {
-    "name": "Multiplex",
-    "group": "Frontend & tools",
-    "classification": "Optional skeleton dependency",
-    "summary": "Tabbed terminal interface for running several development commands.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Multiplex",
-        "url": "https://github.com/laravel/multiplex"
-      }
-    ]
-  },
-  {
-    "name": "Roster",
-    "group": "Frontend & tools",
-    "classification": "Supporting library",
-    "summary": "Detects packages and approaches used in a Laravel project.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Roster",
-        "url": "https://github.com/laravel/roster"
-      }
-    ]
-  },
-  {
-    "name": "Serializable Closure",
-    "group": "Frontend & tools",
-    "classification": "Supporting library",
-    "summary": "Serializes PHP closures for capabilities that need to transport/store them.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Source",
-        "url": "https://github.com/laravel/serializable-closure"
-      }
-    ]
-  },
-  {
-    "name": "Laravel CLI / older Installer",
+    "name": "Laravel CLI",
     "group": "Frontend & tools",
     "classification": "Local tool",
-    "summary": "Creates projects; current CLI replaces the older Composer installer workflow and may conflict on PATH.",
+    "summary": "Creates a Laravel project and lets you choose a starter kit.",
     "note": "",
     "sources": [
       {
@@ -1721,128 +1409,11 @@ export default [
     ]
   },
   {
-    "name": "React",
-    "group": "Starter kits",
-    "classification": "",
-    "summary": "Laravel + Inertia + React + TypeScript + Tailwind + shadcn/ui.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Starter kits",
-        "url": "https://laravel.com/php/docs/13.x/starter-kits"
-      }
-    ]
-  },
-  {
-    "name": "Vue",
-    "group": "Starter kits",
-    "classification": "",
-    "summary": "Laravel + Inertia + Vue + TypeScript + Tailwind + shadcn-vue.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Starter kits",
-        "url": "https://laravel.com/php/docs/13.x/starter-kits"
-      }
-    ]
-  },
-  {
-    "name": "Svelte",
-    "group": "Starter kits",
-    "classification": "",
-    "summary": "Laravel + Inertia + Svelte + TypeScript + Tailwind + shadcn-svelte.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Starter kits",
-        "url": "https://laravel.com/php/docs/13.x/starter-kits"
-      }
-    ]
-  },
-  {
-    "name": "Livewire",
-    "group": "Starter kits",
-    "classification": "",
-    "summary": "Laravel + Livewire + Tailwind + Flux UI.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Starter kits",
-        "url": "https://laravel.com/php/docs/13.x/starter-kits"
-      }
-    ]
-  },
-  {
-    "name": "WorkOS variants",
-    "group": "Starter kits",
-    "classification": "",
-    "summary": "Starter authentication connected to an external identity service.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Starter kits",
-        "url": "https://laravel.com/php/docs/13.x/starter-kits#workos"
-      }
-    ]
-  },
-  {
-    "name": "Agent Kit",
-    "group": "Starter kits",
-    "classification": "",
-    "summary": "Bot/agent starting point, distinct from authenticated web UI starters.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Agent Kit",
-        "url": "https://laravel.com/php/docs/13.x/agent-kit"
-      }
-    ]
-  },
-  {
-    "name": "Breeze",
-    "group": "Starter kits",
-    "classification": "",
-    "summary": "Older minimal authentication scaffolding; README targets Laravel 11.x and prior.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Breeze",
-        "url": "https://github.com/laravel/breeze"
-      }
-    ]
-  },
-  {
-    "name": "Jetstream",
-    "group": "Starter kits",
-    "classification": "",
-    "summary": "Older application scaffolding; README directs new projects to current kits and targets 11.x/prior.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Jetstream",
-        "url": "https://github.com/laravel/jetstream"
-      }
-    ]
-  },
-  {
-    "name": "Laravel UI",
-    "group": "Starter kits",
-    "classification": "",
-    "summary": "Legacy Bootstrap authentication scaffolding. Its old recommendation of Breeze/Jetstream is superseded by current kit docs.",
-    "note": "",
-    "sources": [
-      {
-        "label": "UI",
-        "url": "https://github.com/laravel/ui"
-      }
-    ]
-  },
-  {
     "name": "Cloud",
     "group": "Products",
     "classification": "",
     "summary": "Managed application deployment, compute, workers, storage, and databases.",
-    "note": "Active; now supports multiple languages/frameworks, not only Laravel PHP.",
+    "note": "Use it when you want Laravel to manage the infrastructure.",
     "sources": [
       {
         "label": "Cloud",
@@ -1855,20 +1426,7 @@ export default [
     "group": "Products",
     "classification": "",
     "summary": "Provisions/manages servers and deployments while retaining server control.",
-    "note": "Active; current offering includes Laravel VPS and zero-downtime deployment.",
-    "sources": [
-      {
-        "label": "Forge",
-        "url": "https://laravel.com/forge"
-      }
-    ]
-  },
-  {
-    "name": "Laravel VPS",
-    "group": "Products",
-    "classification": "",
-    "summary": "Server offering available through Forge.",
-    "note": "Infrastructure product; distinct from framework code and Cloud's managed app model.",
+    "note": "Use it when you want control of the server, including a Laravel VPS.",
     "sources": [
       {
         "label": "Forge",
@@ -1881,7 +1439,7 @@ export default [
     "group": "Products",
     "classification": "",
     "summary": "Hosted monitoring for Laravel requests, jobs, exceptions, and performance.",
-    "note": "Active; works regardless of deployment platform.",
+    "note": "Works across hosting platforms.",
     "sources": [
       {
         "label": "Nightwatch",
@@ -1894,7 +1452,7 @@ export default [
     "group": "Products",
     "classification": "",
     "summary": "Native local development environment and optional paid capabilities.",
-    "note": "Active on macOS/Windows; current site also supports Laravel Rust/Go. Not production hosting.",
+    "note": "Runs locally on macOS and Windows.",
     "sources": [
       {
         "label": "Herd",
@@ -1903,37 +1461,11 @@ export default [
     ]
   },
   {
-    "name": "Vapor",
-    "group": "Products",
-    "classification": "",
-    "summary": "AWS-powered serverless Laravel deployment platform.",
-    "note": "No new signups; landing page directs teams toward Cloud. No shutdown date verified.",
-    "sources": [
-      {
-        "label": "Vapor",
-        "url": "https://vapor.laravel.com/"
-      }
-    ]
-  },
-  {
-    "name": "Envoyer",
-    "group": "Products",
-    "classification": "",
-    "summary": "Hosted deployment orchestration for PHP servers.",
-    "note": "Signup/pricing still present; do not confuse with Envoy or infer retirement from Forge feature overlap.",
-    "sources": [
-      {
-        "label": "Envoyer",
-        "url": "https://envoyer.io/"
-      }
-    ]
-  },
-  {
     "name": "Nova",
     "group": "Products",
     "classification": "",
     "summary": "Licensed administration panel integrated with Eloquent and policies.",
-    "note": "Purchase/docs active. Distinct from open-source Filament.",
+    "note": "Use it to manage application records through an admin interface.",
     "sources": [
       {
         "label": "Nova",
@@ -1942,23 +1474,10 @@ export default [
     ]
   },
   {
-    "name": "Spark",
-    "group": "Products",
-    "classification": "",
-    "summary": "Licensed subscription billing portal for Laravel applications.",
-    "note": "Purchase page active; supports Stripe/Paddle. Its page still names older kits, so current kit docs govern new scaffolding choices.",
-    "sources": [
-      {
-        "label": "Spark",
-        "url": "https://spark.laravel.com/"
-      }
-    ]
-  },
-  {
     "name": "Filament",
     "group": "Community & integrations",
     "classification": "",
-    "summary": "Open-source framework for admin panels and business software; built around Laravel/Livewire.",
+    "summary": "Builds admin panels and business applications using Livewire.",
     "note": "",
     "sources": [
       {
@@ -1975,25 +1494,12 @@ export default [
     "name": "Pest",
     "group": "Community & integrations",
     "classification": "",
-    "summary": "PHP test framework with concise tests, browser tests, and AI evaluations; homepage currently advertises Pest 5.",
+    "summary": "Runs PHP tests and browser tests using a concise syntax.",
     "note": "",
     "sources": [
       {
         "label": "Pest",
         "url": "https://pestphp.com/"
-      }
-    ]
-  },
-  {
-    "name": "PHPUnit / Mockery / Faker / Collision",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Testing runner, mocking, sample data, and terminal error tooling present in the inspected skeleton.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Skeleton dependencies",
-        "url": "https://github.com/laravel/laravel/blob/13.x/composer.json"
       }
     ]
   },
@@ -2014,7 +1520,7 @@ export default [
     "name": "Debugbar",
     "group": "Community & integrations",
     "classification": "",
-    "summary": "Development toolbar integrating PHP Debug Bar. Current package is fruitcake/laravel-debugbar; old Barry vd. Heuvel URL redirects.",
+    "summary": "Shows queries, timings, and other debugging information during development.",
     "note": "",
     "sources": [
       {
@@ -2050,71 +1556,6 @@ export default [
     ]
   },
   {
-    "name": "Statamic",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Laravel-based CMS for content-driven sites.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Statamic",
-        "url": "https://statamic.com/"
-      }
-    ]
-  },
-  {
-    "name": "Sentry",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "External error/performance monitoring with a Laravel integration.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Sentry Laravel",
-        "url": "https://docs.sentry.io/platforms/php/guides/laravel/"
-      }
-    ]
-  },
-  {
-    "name": "Flare",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Spatie's hosted error/performance/log monitoring product.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Flare",
-        "url": "https://flareapp.io/"
-      }
-    ]
-  },
-  {
-    "name": "Socialite Providers",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Community adapters adding authentication providers beyond Socialite's built-in list.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Socialite",
-        "url": "https://laravel.com/php/docs/13.x/socialite"
-      }
-    ]
-  },
-  {
-    "name": "MongoDB Laravel integration",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "mongodb/laravel-mongodb, officially maintained by MongoDB; not built-in SQL Eloquent support.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Database",
-        "url": "https://laravel.com/php/docs/13.x/database"
-      }
-    ]
-  },
-  {
     "name": "Spatie Permission",
     "group": "Community & integrations",
     "classification": "",
@@ -2141,239 +1582,6 @@ export default [
     ]
   },
   {
-    "name": "Spatie Activitylog",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Records application/user activity.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Spatie packages",
-        "url": "https://spatie.be/docs"
-      }
-    ]
-  },
-  {
-    "name": "Spatie Backup",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Creates application backups.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Spatie packages",
-        "url": "https://spatie.be/docs"
-      }
-    ]
-  },
-  {
-    "name": "Spatie Data",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Defines structured data objects.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Spatie packages",
-        "url": "https://spatie.be/docs"
-      }
-    ]
-  },
-  {
-    "name": "Spatie Query Builder",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Builds Eloquent queries from API request filters and sorts.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Spatie packages",
-        "url": "https://spatie.be/docs"
-      }
-    ]
-  },
-  {
-    "name": "Spatie Health",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Checks application/service health.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Spatie packages",
-        "url": "https://spatie.be/docs"
-      }
-    ]
-  },
-  {
-    "name": "Spatie Multitenancy",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Supports applications serving multiple tenants.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Spatie packages",
-        "url": "https://spatie.be/docs"
-      }
-    ]
-  },
-  {
-    "name": "Spatie Event Sourcing",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Models application state from recorded events.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Spatie packages",
-        "url": "https://spatie.be/docs"
-      }
-    ]
-  },
-  {
-    "name": "Spatie PDF / Response Cache",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Generates PDFs / caches full responses; separate optional packages.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Spatie packages",
-        "url": "https://spatie.be/docs"
-      }
-    ]
-  },
-  {
-    "name": "React / Vue / Svelte",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "External frontend technologies used through Inertia or a separate API.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Inertia",
-        "url": "https://laravel.com/inertia"
-      }
-    ]
-  },
-  {
-    "name": "Tailwind / shadcn variants",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "External styling/component tools selected by starters, not Laravel core.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Starter kits",
-        "url": "https://laravel.com/php/docs/13.x/starter-kits"
-      }
-    ]
-  },
-  {
-    "name": "Vite / Node / npm / Bun",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Frontend build/runtime/package tools; Laravel provides integration.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Vite",
-        "url": "https://laravel.com/php/docs/13.x/vite"
-      },
-      {
-        "label": "Installation",
-        "url": "https://laravel.com/php/docs/13.x"
-      }
-    ]
-  },
-  {
-    "name": "SQLite / PostgreSQL / MySQL / MariaDB / SQL Server",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "External database engines with first-party Laravel SQL support.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Database",
-        "url": "https://laravel.com/php/docs/13.x/database"
-      }
-    ]
-  },
-  {
-    "name": "Redis / Memcached",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "External stores used through features such as cache; Redis can also back queues.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Cache",
-        "url": "https://laravel.com/php/docs/13.x/cache"
-      },
-      {
-        "label": "Queues",
-        "url": "https://laravel.com/php/docs/13.x/queues"
-      }
-    ]
-  },
-  {
-    "name": "S3 / SFTP / local storage / Flysystem",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Storage destinations/protocols and the abstraction library underneath Laravel Storage.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Filesystem",
-        "url": "https://laravel.com/php/docs/13.x/filesystem"
-      }
-    ]
-  },
-  {
-    "name": "Algolia / Meilisearch / Typesense / Turbopuffer",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "External search services/engines connected through Scout drivers.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Scout",
-        "url": "https://laravel.com/php/docs/13.x/scout"
-      }
-    ]
-  },
-  {
-    "name": "Stripe / Paddle",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Payment services wrapped by the corresponding Cashier integration.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Stripe Cashier",
-        "url": "https://laravel.com/php/docs/billing"
-      },
-      {
-        "label": "Paddle Cashier",
-        "url": "https://laravel.com/php/docs/13.x/cashier-paddle"
-      }
-    ]
-  },
-  {
-    "name": "SMTP / Mailgun / Postmark / Resend / SES / Cloudflare",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "External mail delivery transports/services supported by Laravel's mail integration.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Mail",
-        "url": "https://laravel.com/php/docs/13.x/mail"
-      }
-    ]
-  },
-  {
     "name": "Carbon",
     "group": "Community & integrations",
     "classification": "",
@@ -2383,87 +1591,6 @@ export default [
       {
         "label": "Helpers",
         "url": "https://laravel.com/php/docs/13.x/helpers#dates-and-time"
-      }
-    ]
-  },
-  {
-    "name": "Symfony Mailer / Monolog / Guzzle",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Libraries underneath Laravel mail/logging/HTTP capabilities.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Mail",
-        "url": "https://laravel.com/php/docs/13.x/mail"
-      },
-      {
-        "label": "Logging",
-        "url": "https://laravel.com/php/docs/13.x/logging"
-      },
-      {
-        "label": "HTTP client",
-        "url": "https://laravel.com/php/docs/13.x/http-client"
-      }
-    ]
-  },
-  {
-    "name": "Intervention Image / GD / Imagick",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Image library and PHP image-processing extensions powering the image API.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Images",
-        "url": "https://laravel.com/php/docs/13.x/images"
-      }
-    ]
-  },
-  {
-    "name": "Docker / Vagrant / Nginx",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "External container, VM, and web-server tooling used by local/deployment products.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Sail",
-        "url": "https://laravel.com/php/docs/13.x/sail"
-      },
-      {
-        "label": "Homestead",
-        "url": "https://laravel.com/php/docs/13.x/homestead"
-      },
-      {
-        "label": "Valet",
-        "url": "https://laravel.com/php/docs/13.x/valet"
-      }
-    ]
-  },
-  {
-    "name": "FrankenPHP / RoadRunner / Swoole",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Application servers used by Octane; not replacements for Laravel's application code.",
-    "note": "",
-    "sources": [
-      {
-        "label": "Octane",
-        "url": "https://laravel.com/php/docs/13.x/octane"
-      }
-    ]
-  },
-  {
-    "name": "OpenAI / Anthropic / Gemini and other AI vendors",
-    "group": "Community & integrations",
-    "classification": "",
-    "summary": "Model providers reached through AI SDK integrations; provider capability support varies.",
-    "note": "",
-    "sources": [
-      {
-        "label": "AI SDK",
-        "url": "https://laravel.com/php/docs/13.x/ai-sdk"
       }
     ]
   }

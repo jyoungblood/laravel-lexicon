@@ -1,5 +1,5 @@
 import { catalog, byId, groups, requestSteps } from './catalog.js';
-export const defaults = { mode:'explore', term:'eloquent', q:'', group:'', availability:'', provider:'', step:0 };
+export const defaults = { mode:'explore', term:'container', q:'', group:'', availability:'', provider:'Laravel', step:0 };
 const normalize = value => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
 export function searchCatalog(state) {
   const words = normalize(state.q.trim()).split(/\s+/).filter(Boolean);
@@ -21,7 +21,8 @@ export function readState(search) {
   state.q=(params.get('q')||'').slice(0,200);
   if (groups.includes(params.get('group'))) state.group=params.get('group');
   if (catalog.some(item=>item.availability===params.get('availability'))) state.availability=params.get('availability');
-  if (catalog.some(item=>item.provider===params.get('provider'))) state.provider=params.get('provider');
+  const provider=params.get('provider');
+  if (provider==='' || catalog.some(item=>item.provider===provider)) state.provider=provider;
   const step=Number(params.get('step'));
   if (Number.isInteger(step)&&step>=0&&step<requestSteps.length) state.step=step;
   if(state.mode==='request'&&!params.has('term')) state.term=requestSteps[state.step].id;

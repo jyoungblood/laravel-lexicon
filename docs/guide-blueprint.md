@@ -98,24 +98,20 @@ Rules: lead with a familiar verb; explain acronyms; one primary documentation li
 | Inertia | Laravel routing, React or Vue or Svelte | Connects to one frontend choice |
 | Sanctum / Passport | API authentication | Different use cases; compare |
 | Herd / Sail / Valet | Local development | Alternative setups |
-| Cloud / Forge; Vapor for existing users | Deployment | Different operating models |
+| Cloud / Forge | Deployment | Different operating models |
 | Telescope / Pulse / Nightwatch | Inspection and monitoring | Different scopes; may coexist |
 
 Sources: [Eloquent](https://laravel.com/php/docs/13.x/eloquent), [storage](https://laravel.com/php/docs/13.x/filesystem), [queues](https://laravel.com/php/docs/13.x/queues), [Horizon](https://laravel.com/php/docs/13.x/horizon), [broadcasting](https://laravel.com/php/docs/13.x/broadcasting), [frontend](https://laravel.com/php/docs/13.x/frontend), [authentication](https://laravel.com/php/docs/13.x/authentication), and the individual product sources in [the inventory](ecosystem-research.md).
 
 Render connection lines only for the selected concept. Use explicit labels. “Requires” means a documented requirement; “works with” is compatible usage; “alternative” means a choice for a stated task, not identical functionality. Separate a recommended combination from an installation dependency.
 
-Vapor remains useful vocabulary for existing applications, but its site says it is closed to new signups. Do not present it as a new-user setup choice. [Vapor](https://vapor.laravel.com/).
-
 ## Glossary and discovery
 
-Use a same-page `Glossary` view with shareable URLs, plus a link below the map. Both views use the same content records and selected entry.
-
-Default columns: **Name · What it does · Type · Included?**. Expanding a row shows relationships, practical need, and official docs. Filters: category, availability, provider, language; tuck uncommon filters behind `More filters`.
+The glossary sits below the map and starts with Laravel as the provider. Choose “All providers” to include community tools and external dependencies. Each name links to its documentation. Rows show the definition, provider, and availability. Code examples stay in the selected concept panel.
 
 Search names, explanations, aliases, and tasks. Examples: `ORM` finds Eloquent; `upload photos` finds Storage and Media Library; `cron` finds Scheduling; `login` separates authentication, Fortify, starter kits, Sanctum, and Socialite; `Docker` finds Sail.
 
-Preserve query, filters, selected concept, and mode in the URL. Provide sensible empty results and a clear-filters button. Older names remain findable with guidance toward current choices.
+Provide a clear-filters button for empty results. Existing links can initialize the view. Interactions leave the address bar unchanged.
 
 ## Visual direction
 
@@ -143,9 +139,7 @@ Each relationship stores source, target, type, a plain-language condition, and e
 
 ## Scope and maintenance
 
-The official site currently presents Laravel PHP, Go, Rust, and Inertia. Their shared vocabulary does not establish package compatibility. Launch the detailed guide with PHP 13.x and small overview entries for other language frameworks. Add complete language maps only after separate audits. [Laravel](https://laravel.com/), [Rust](https://laravel.com/rust), [Go](https://laravel.com/go).
-
-Coverage target: the core documentation concepts, every named package in the current official docs navigation, named Laravel products/tools, starter kit terminology, and a curated community shortlist. This is not a catalog of every internal class or transitive package. Date-stamp the inventory and track missing or uncertain claims explicitly.
+Focus on Laravel PHP 13.x. Keep concepts that explain the map, common application tasks, and tools a beginner is likely to encounter. Fold related variants into one entry when they serve the same purpose. Leave out legacy tools, transitive dependencies, and lists of vendors. Keep the sources and verification date with the inventory.
 
 Acceptance criteria: a beginner can identify what ships with Laravel, explain one request, distinguish a model from Eloquent, distinguish a provider from a service, find a named tool, and tell whether two tools require each other or are alternatives—all without reading a tutorial.
 
