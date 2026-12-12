@@ -1,0 +1,4979 @@
+{
+  "name": "The Cube",
+  "version": 1,
+  "verifiedAt": "2026-12-07",
+  "defaults": {
+    "view": "map",
+    "mode": "explore",
+    "term": "eloquent",
+    "q": "",
+    "group": "",
+    "availability": "",
+    "provider": "",
+    "step": 0
+  },
+  "layers": [
+    {
+      "name": "Interface",
+      "hint": "What people see",
+      "ids": [
+        "blade",
+        "livewire",
+        "inertia"
+      ],
+      "basic": [
+        "blade"
+      ]
+    },
+    {
+      "name": "Requests",
+      "hint": "How traffic gets in",
+      "ids": [
+        "routes",
+        "middleware",
+        "controllers"
+      ],
+      "basic": [
+        "routes",
+        "middleware",
+        "controllers"
+      ]
+    },
+    {
+      "name": "Your logic",
+      "hint": "What your app does",
+      "ids": [
+        "services",
+        "validation",
+        "authorization"
+      ],
+      "basic": [
+        "services",
+        "validation"
+      ]
+    },
+    {
+      "name": "Capabilities",
+      "hint": "What Laravel supplies",
+      "ids": [
+        "eloquent",
+        "storage",
+        "queues"
+      ],
+      "basic": [
+        "eloquent",
+        "storage"
+      ]
+    },
+    {
+      "name": "Foundation",
+      "hint": "How it connects",
+      "ids": [
+        "container",
+        "providers",
+        "facades"
+      ],
+      "basic": [
+        "container",
+        "providers"
+      ]
+    },
+    {
+      "name": "Infrastructure",
+      "hint": "Where it runs",
+      "ids": [
+        "php",
+        "database",
+        "redis"
+      ],
+      "basic": [
+        "php",
+        "database"
+      ]
+    }
+  ],
+  "toolGroups": [
+    {
+      "name": "Develop",
+      "ids": [
+        "artisan",
+        "herd",
+        "sail",
+        "pint"
+      ]
+    },
+    {
+      "name": "Observe",
+      "ids": [
+        "telescope",
+        "horizon",
+        "pulse"
+      ]
+    },
+    {
+      "name": "Deploy",
+      "ids": [
+        "cloud",
+        "forge",
+        "nightwatch"
+      ]
+    }
+  ],
+  "requestSteps": [
+    {
+      "id": "middleware",
+      "title": "A request comes in",
+      "text": "Someone opens /posts. Global middleware checks the incoming request."
+    },
+    {
+      "id": "routes",
+      "title": "Find the matching route",
+      "text": "The router matches GET /posts to the application’s handler."
+    },
+    {
+      "id": "middleware",
+      "title": "Check route middleware",
+      "text": "Route-specific middleware can check access before the handler runs."
+    },
+    {
+      "id": "controllers",
+      "title": "Handle the request",
+      "text": "The controller coordinates the work needed to show the posts."
+    },
+    {
+      "id": "eloquent",
+      "title": "Ask for the records",
+      "text": "The controller uses an Eloquent model to query the posts."
+    },
+    {
+      "id": "database",
+      "title": "Read the database",
+      "text": "The database returns the matching records to the application."
+    },
+    {
+      "id": "blade",
+      "title": "Build the page",
+      "text": "The controller passes those records to Blade to render HTML."
+    },
+    {
+      "id": "middleware",
+      "title": "Send the response",
+      "text": "The response passes back through middleware and goes to the browser."
+    }
+  ],
+  "groups": [
+    "Foundation",
+    "Requests & data",
+    "Capabilities",
+    "Official packages",
+    "Frontend & tools",
+    "Starter kits",
+    "Products",
+    "Community & integrations",
+    "Other languages"
+  ],
+  "catalog": [
+    {
+      "name": "Laravel PHP",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "A framework that organizes server code and supplies common application features.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Installation",
+          "url": "https://laravel.com/php/docs/13.x"
+        }
+      ],
+      "id": "laravel",
+      "aliases": "Laravel PHP",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "PHP",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "The language/runtime executing this Laravel application.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Prerequisites",
+          "url": "https://laravel.com/php/docs/13.x#installing-php-and-the-laravel-cli"
+        }
+      ],
+      "id": "php",
+      "aliases": "PHP",
+      "availability": "External",
+      "provider": "PHP",
+      "kind": "Runtime",
+      "necessity": "Required for Laravel PHP.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "laravel",
+          "label": "Runs",
+          "source": "https://laravel.com/php/docs/13.x#installing-php-and-the-laravel-cli"
+        },
+        {
+          "id": "composer",
+          "label": "Works with",
+          "source": "https://laravel.com/php/docs/13.x#installing-php-and-the-laravel-cli"
+        }
+      ],
+      "use": "Run the application on your computer or server.",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Composer",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Installs PHP packages and generates the autoloader.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Lifecycle",
+          "url": "https://laravel.com/php/docs/13.x/lifecycle"
+        }
+      ],
+      "id": "composer",
+      "aliases": "Composer",
+      "availability": "External",
+      "provider": "Composer",
+      "kind": "Tool",
+      "necessity": "Needed to manage PHP dependencies.",
+      "status": "Current",
+      "related": [],
+      "use": "Install and update PHP dependencies.",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "laravel/framework / Illuminate",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "The framework dependency; Illuminate is the namespace used by its components.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Facades",
+          "url": "https://laravel.com/php/docs/13.x/facades"
+        }
+      ],
+      "id": "laravel-framework-illuminate",
+      "aliases": "laravel/framework / Illuminate",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "laravel/laravel",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "The application skeleton you customize; distinct from framework source.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Skeleton",
+          "url": "https://github.com/laravel/laravel/blob/13.x/composer.json"
+        }
+      ],
+      "id": "laravel-laravel",
+      "aliases": "laravel/laravel",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "public/index.php",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "The web request's entry point; loads the application.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Lifecycle",
+          "url": "https://laravel.com/php/docs/13.x/lifecycle"
+        }
+      ],
+      "id": "public-index-php",
+      "aliases": "public/index.php",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "bootstrap/app.php",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Creates/configures the application and its HTTP entry behavior.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Lifecycle",
+          "url": "https://laravel.com/php/docs/13.x/lifecycle"
+        }
+      ],
+      "id": "bootstrap-app-php",
+      "aliases": "bootstrap/app.php",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "HTTP / console kernel",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Runs the framework's request or command pipeline.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Lifecycle",
+          "url": "https://laravel.com/php/docs/13.x/lifecycle"
+        }
+      ],
+      "id": "http-console-kernel",
+      "aliases": "HTTP / console kernel",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Services",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Classes that organize a job your application needs to do.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Container",
+          "url": "https://laravel.com/php/docs/13.x/container"
+        }
+      ],
+      "id": "services",
+      "aliases": "Service",
+      "availability": "Your code",
+      "provider": "Laravel",
+      "kind": "Application code",
+      "necessity": "Optional pattern. Laravel does not require a service layer.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "controllers",
+          "label": "Called by",
+          "source": "https://laravel.com/php/docs/13.x/container"
+        },
+        {
+          "id": "container",
+          "label": "Resolved by",
+          "source": "https://laravel.com/php/docs/13.x/container"
+        }
+      ],
+      "use": "Keep reusable business logic in one place.",
+      "example": "$checkout->placeOrder($cart);",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Dependency injection",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "A class receives the objects it needs instead of constructing every dependency itself.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Container",
+          "url": "https://laravel.com/php/docs/13.x/container"
+        }
+      ],
+      "id": "dependency-injection",
+      "aliases": "Dependency injection",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Container",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Creates objects and supplies the dependencies they need.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Container",
+          "url": "https://laravel.com/php/docs/13.x/container"
+        }
+      ],
+      "id": "container",
+      "aliases": "service container dependency injection IoC resolve binding",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Built into Laravel; usually works automatically.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "providers",
+          "label": "Configured by",
+          "source": "https://laravel.com/php/docs/13.x/container"
+        },
+        {
+          "id": "services",
+          "label": "Resolves",
+          "source": "https://laravel.com/php/docs/13.x/container"
+        },
+        {
+          "id": "facades",
+          "label": "Accessed through",
+          "source": "https://laravel.com/php/docs/13.x/container"
+        }
+      ],
+      "use": "Ask for a service in a constructor or controller method.",
+      "example": "public function __construct(Checkout $checkout)",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Binding",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Tells the container which implementation to supply, particularly for an interface.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Container",
+          "url": "https://laravel.com/php/docs/13.x/container#binding-interfaces-to-implementations"
+        }
+      ],
+      "id": "binding",
+      "aliases": "Binding",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Singleton / scoped binding",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Controls how long a resolved instance is reused. Scoped instances reset between request/job lifecycles.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Container",
+          "url": "https://laravel.com/php/docs/13.x/container#binding-basics"
+        }
+      ],
+      "id": "singleton-scoped-binding",
+      "aliases": "Singleton / scoped binding",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Providers",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Register and initialize the services your application uses.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Providers",
+          "url": "https://laravel.com/php/docs/13.x/providers"
+        }
+      ],
+      "id": "providers",
+      "aliases": "service provider register boot bootstrap",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Laravel uses providers internally. Add your own when needed.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "container",
+          "label": "Configures",
+          "source": "https://laravel.com/php/docs/13.x/providers"
+        },
+        {
+          "id": "services",
+          "label": "Registers",
+          "source": "https://laravel.com/php/docs/13.x/providers"
+        }
+      ],
+      "use": "Tell Laravel how to build a service or boot an integration.",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "register / boot",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Register container bindings first; boot integrations after providers have registered.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Providers",
+          "url": "https://laravel.com/php/docs/13.x/providers"
+        }
+      ],
+      "id": "register-boot",
+      "aliases": "register / boot",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Contract",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "A PHP interface specifying what a service must support.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Contracts",
+          "url": "https://laravel.com/php/docs/13.x/contracts"
+        }
+      ],
+      "id": "contract",
+      "aliases": "Contract",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Facades",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Static-looking shortcuts to services in the container.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Facades",
+          "url": "https://laravel.com/php/docs/13.x/facades"
+        }
+      ],
+      "id": "facades",
+      "aliases": "Facade",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "container",
+          "label": "Resolves through",
+          "source": "https://laravel.com/php/docs/13.x/facades"
+        },
+        {
+          "id": "storage",
+          "label": "Can access",
+          "source": "https://laravel.com/php/docs/13.x/facades"
+        },
+        {
+          "id": "cache",
+          "label": "Can access",
+          "source": "https://laravel.com/php/docs/13.x/facades"
+        }
+      ],
+      "use": "Call a Laravel service with a short, expressive API.",
+      "example": "Storage::disk('s3')->put('hello.txt', 'Hi');",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Drivers",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "A selectable implementation behind a shared API, such as database versus Redis cache.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Cache",
+          "url": "https://laravel.com/php/docs/13.x/cache"
+        }
+      ],
+      "id": "driver",
+      "aliases": "Driver",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "storage",
+          "label": "Used by",
+          "source": "https://laravel.com/php/docs/13.x/cache"
+        },
+        {
+          "id": "cache",
+          "label": "Used by",
+          "source": "https://laravel.com/php/docs/13.x/cache"
+        },
+        {
+          "id": "queues",
+          "label": "Used by",
+          "source": "https://laravel.com/php/docs/13.x/cache"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Adapters",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Integration code translating an API to a particular system; storage uses Flysystem adapters. Not a mandatory application folder.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Filesystem",
+          "url": "https://laravel.com/php/docs/13.x/filesystem"
+        }
+      ],
+      "id": "adapter",
+      "aliases": "Adapter",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "storage",
+          "label": "Used by",
+          "source": "https://laravel.com/php/docs/13.x/filesystem"
+        },
+        {
+          "id": "driver",
+          "label": "Related concept",
+          "source": "https://laravel.com/php/docs/13.x/filesystem"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Package / package discovery",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Reusable Composer code; discovery can automatically register a package's providers.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Packages",
+          "url": "https://laravel.com/php/docs/13.x/packages"
+        }
+      ],
+      "id": "package-package-discovery",
+      "aliases": "Package / package discovery",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Configuration / .env",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Configuration files describe settings; environment values vary by machine/deployment.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Configuration",
+          "url": "https://laravel.com/php/docs/13.x/configuration"
+        }
+      ],
+      "id": "configuration-env",
+      "aliases": "Configuration / .env",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "app/",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Application classes, including models, HTTP classes, and providers.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Structure",
+          "url": "https://laravel.com/php/docs/13.x/structure"
+        }
+      ],
+      "id": "app-directory",
+      "aliases": "app/",
+      "availability": "Your code",
+      "provider": "Laravel",
+      "kind": "Directory",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "routes/",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Web/console route definitions; additional route files depend on installed features.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Structure",
+          "url": "https://laravel.com/php/docs/13.x/structure"
+        }
+      ],
+      "id": "routes-directory",
+      "aliases": "routes/",
+      "availability": "Your code",
+      "provider": "Laravel",
+      "kind": "Directory",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "resources/",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Editable templates, CSS, and JavaScript sources.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Structure",
+          "url": "https://laravel.com/php/docs/13.x/structure"
+        }
+      ],
+      "id": "resources-directory",
+      "aliases": "resources/",
+      "availability": "Your code",
+      "provider": "Laravel",
+      "kind": "Directory",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "database/",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Migrations, factories, and seeders.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Structure",
+          "url": "https://laravel.com/php/docs/13.x/structure"
+        }
+      ],
+      "id": "database-directory",
+      "aliases": "database/",
+      "availability": "Your code",
+      "provider": "Laravel",
+      "kind": "Directory",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "public/",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Public web entry and assets; the web server should serve this directory.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Structure",
+          "url": "https://laravel.com/php/docs/13.x/structure"
+        }
+      ],
+      "id": "public",
+      "aliases": "public/",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "storage/",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Generated files, logs, caches, and application files.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Structure",
+          "url": "https://laravel.com/php/docs/13.x/structure"
+        }
+      ],
+      "id": "storage-directory",
+      "aliases": "storage/",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Directory",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "tests/",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Application tests.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Structure",
+          "url": "https://laravel.com/php/docs/13.x/structure"
+        }
+      ],
+      "id": "tests",
+      "aliases": "tests/",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "vendor/",
+      "group": "Foundation",
+      "classification": "",
+      "summary": "Composer-managed dependencies.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Structure",
+          "url": "https://laravel.com/php/docs/13.x/structure"
+        }
+      ],
+      "id": "vendor",
+      "aliases": "vendor/",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Routes",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Connect a URL and HTTP method to the code that handles it.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Routing",
+          "url": "https://laravel.com/php/docs/13.x/routing"
+        }
+      ],
+      "id": "routes",
+      "aliases": "Route",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "middleware",
+          "label": "Checked by",
+          "source": "https://laravel.com/php/docs/13.x/routing"
+        },
+        {
+          "id": "controllers",
+          "label": "Dispatches to",
+          "source": "https://laravel.com/php/docs/13.x/routing"
+        }
+      ],
+      "use": "Decide what happens when someone visits a URL.",
+      "example": "Route::get('/posts', [PostController::class, 'index']);",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Named route / URL generation",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Gives a route a reusable name instead of scattering literal URLs.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Routing",
+          "url": "https://laravel.com/php/docs/13.x/routing#named-routes"
+        }
+      ],
+      "id": "named-route-url-generation",
+      "aliases": "Named route / URL generation",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Route model binding",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Resolves a URL parameter into an Eloquent model.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Routing",
+          "url": "https://laravel.com/php/docs/13.x/routing#route-model-binding"
+        }
+      ],
+      "id": "route-model-binding",
+      "aliases": "Route model binding",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Middleware",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Checks or changes requests and responses around your code.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Middleware",
+          "url": "https://laravel.com/php/docs/13.x/middleware"
+        }
+      ],
+      "id": "middleware",
+      "aliases": "Middleware",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "routes",
+          "label": "Wraps",
+          "source": "https://laravel.com/php/docs/13.x/middleware"
+        },
+        {
+          "id": "authentication",
+          "label": "Can check",
+          "source": "https://laravel.com/php/docs/13.x/middleware"
+        }
+      ],
+      "use": "Require login, apply rate limits, or add response headers.",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Controllers",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Handle a request and return a response.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Controllers",
+          "url": "https://laravel.com/php/docs/13.x/controllers"
+        }
+      ],
+      "id": "controllers",
+      "aliases": "Controller",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Optional: a route can use a closure instead.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "routes",
+          "label": "Called by",
+          "source": "https://laravel.com/php/docs/13.x/controllers"
+        },
+        {
+          "id": "eloquent",
+          "label": "Can use",
+          "source": "https://laravel.com/php/docs/13.x/controllers"
+        },
+        {
+          "id": "blade",
+          "label": "Can render",
+          "source": "https://laravel.com/php/docs/13.x/controllers"
+        },
+        {
+          "id": "services",
+          "label": "Can call",
+          "source": "https://laravel.com/php/docs/13.x/controllers"
+        }
+      ],
+      "use": "Coordinate the work needed to show or save something.",
+      "example": "return view('posts.index', ['posts' => Post::all()]);",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Request",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Gives access to input, headers, cookies, and uploaded files.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Requests",
+          "url": "https://laravel.com/php/docs/13.x/requests"
+        }
+      ],
+      "id": "request",
+      "aliases": "Request",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Validation",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Checks that submitted data follows your rules.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Validation",
+          "url": "https://laravel.com/php/docs/13.x/validation"
+        }
+      ],
+      "id": "validation",
+      "aliases": "Validation",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "controllers",
+          "label": "Used by",
+          "source": "https://laravel.com/php/docs/13.x/validation"
+        },
+        {
+          "id": "authorization",
+          "label": "Different from",
+          "source": "https://laravel.com/php/docs/13.x/validation"
+        }
+      ],
+      "use": "Make sure an email is valid or a field is filled in.",
+      "example": "$request->validate(['email' => 'required|email']);",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Form Request",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "A dedicated request class for validation and request authorization.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Validation",
+          "url": "https://laravel.com/php/docs/13.x/validation#form-request-validation"
+        }
+      ],
+      "id": "form-request",
+      "aliases": "Form Request",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Response",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Sends HTML, JSON, a redirect, a file, or streamed content back.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Responses",
+          "url": "https://laravel.com/php/docs/13.x/responses"
+        }
+      ],
+      "id": "response",
+      "aliases": "Response",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Blade",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Turns templates and application data into HTML.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Blade",
+          "url": "https://laravel.com/php/docs/13.x/blade"
+        }
+      ],
+      "id": "blade",
+      "aliases": "view views template templates html frontend",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Template engine",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "controllers",
+          "label": "Rendered by",
+          "source": "https://laravel.com/php/docs/13.x/blade"
+        },
+        {
+          "id": "livewire",
+          "label": "Works with",
+          "source": "https://laravel.com/php/docs/13.x/blade"
+        }
+      ],
+      "use": "Build pages, layouts, and reusable interface components.",
+      "example": "@foreach ($posts as $post)\n    <h2>{{ $post->title }}</h2>\n@endforeach",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Blade component / layout",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Reusable markup and page structure.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Blade",
+          "url": "https://laravel.com/php/docs/13.x/blade#components"
+        }
+      ],
+      "id": "blade-component-layout",
+      "aliases": "Blade component / layout",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Database",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Stores persistent data; Laravel connects to the database engine you choose.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Database",
+          "url": "https://laravel.com/php/docs/13.x/database"
+        }
+      ],
+      "id": "database",
+      "aliases": "Database connection",
+      "availability": "External",
+      "provider": "Database vendor",
+      "kind": "Infrastructure",
+      "necessity": "Needed for features that use database persistence.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "eloquent",
+          "label": "Accessed through",
+          "source": "https://laravel.com/php/docs/13.x/database"
+        },
+        {
+          "id": "migrations",
+          "label": "Structured by",
+          "source": "https://laravel.com/php/docs/13.x/database"
+        }
+      ],
+      "use": "Keep users, posts, orders, and other persistent records.",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Query builder",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Query the database directly or with Laravel's fluent query API.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Queries",
+          "url": "https://laravel.com/php/docs/13.x/queries"
+        }
+      ],
+      "id": "query-builder",
+      "aliases": "sql queries DB fluent database",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Eloquent",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Work with database records as PHP objects.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Eloquent",
+          "url": "https://laravel.com/php/docs/13.x/eloquent"
+        }
+      ],
+      "id": "eloquent",
+      "aliases": "orm object relational mapper models database records",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Database toolkit",
+      "necessity": "Included. You can also use the query builder or SQL directly.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "models",
+          "label": "Works with",
+          "source": "https://laravel.com/php/docs/13.x/eloquent"
+        },
+        {
+          "id": "database",
+          "label": "Reads & writes",
+          "source": "https://laravel.com/php/docs/13.x/eloquent"
+        },
+        {
+          "id": "migrations",
+          "label": "Works with",
+          "source": "https://laravel.com/php/docs/13.x/eloquent"
+        },
+        {
+          "id": "query-builder",
+          "label": "Built on",
+          "source": "https://laravel.com/php/docs/13.x/eloquent"
+        }
+      ],
+      "use": "Read, save, and connect records using models.",
+      "example": "Post::where('published', true)->get();",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Migrations",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Version-controlled changes to your database structure.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Migrations",
+          "url": "https://laravel.com/php/docs/13.x/migrations"
+        }
+      ],
+      "id": "migrations",
+      "aliases": "schema tables columns indexes migration",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "database",
+          "label": "Changes structure of",
+          "source": "https://laravel.com/php/docs/13.x/migrations"
+        },
+        {
+          "id": "models",
+          "label": "Different from",
+          "source": "https://laravel.com/php/docs/13.x/migrations"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Seeder",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Inserts initial or demonstration database content.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Seeding",
+          "url": "https://laravel.com/php/docs/13.x/seeding"
+        }
+      ],
+      "id": "seeder",
+      "aliases": "Seeder",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Factory",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Produces repeatable example model data for tests and seeding.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Factories",
+          "url": "https://laravel.com/php/docs/13.x/eloquent-factories"
+        }
+      ],
+      "id": "factory",
+      "aliases": "Factory",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Eloquent relationship",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Expresses links between models: a user has orders, an order belongs to a user.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Relationships",
+          "url": "https://laravel.com/php/docs/13.x/eloquent-relationships"
+        }
+      ],
+      "id": "eloquent-relationship",
+      "aliases": "Eloquent relationship",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Pivot table / many-to-many",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Connects many records on both sides, such as sandwiches and ingredients.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Relationships",
+          "url": "https://laravel.com/php/docs/13.x/eloquent-relationships#many-to-many"
+        }
+      ],
+      "id": "pivot-table-many-to-many",
+      "aliases": "Pivot table / many-to-many",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Polymorphic relationship",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Lets one relation refer to several model types, such as comments on posts or videos.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Relationships",
+          "url": "https://laravel.com/php/docs/13.x/eloquent-relationships#polymorphic-relationships"
+        }
+      ],
+      "id": "polymorphic-relationship",
+      "aliases": "Polymorphic relationship",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Eager loading",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Fetches related records together to reduce repeated queries.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Relationships",
+          "url": "https://laravel.com/php/docs/13.x/eloquent-relationships#eager-loading"
+        }
+      ],
+      "id": "eager-loading",
+      "aliases": "Eager loading",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Scope / observer / soft delete",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Reusable queries, model lifecycle reactions, and recoverable deletion behavior.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Eloquent",
+          "url": "https://laravel.com/php/docs/13.x/eloquent"
+        }
+      ],
+      "id": "scope-observer-soft-delete",
+      "aliases": "Scope / observer / soft delete",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Accessor / mutator / cast",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Converts attributes when reading or writing model values.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Mutators",
+          "url": "https://laravel.com/php/docs/13.x/eloquent-mutators"
+        }
+      ],
+      "id": "accessor-mutator-cast",
+      "aliases": "Accessor / mutator / cast",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "API resource / serialization",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Shapes model data sent to API clients; current resources include JSON:API support.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Resources",
+          "url": "https://laravel.com/php/docs/13.x/eloquent-resources"
+        }
+      ],
+      "id": "api-resource-serialization",
+      "aliases": "API resource / serialization",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Transaction",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Groups database writes so they succeed or roll back together.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Database",
+          "url": "https://laravel.com/php/docs/13.x/database#database-transactions"
+        }
+      ],
+      "id": "transaction",
+      "aliases": "Transaction",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Authentication",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Identifies the current user.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Authentication",
+          "url": "https://laravel.com/php/docs/13.x/authentication"
+        }
+      ],
+      "id": "authentication",
+      "aliases": "login sign in auth identity user",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "authorization",
+          "label": "Different from",
+          "source": "https://laravel.com/php/docs/13.x/authentication"
+        },
+        {
+          "id": "fortify",
+          "label": "Extended by",
+          "source": "https://laravel.com/php/docs/13.x/authentication"
+        },
+        {
+          "id": "sanctum",
+          "label": "Extended by",
+          "source": "https://laravel.com/php/docs/13.x/authentication"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Guard / user provider",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "A guard decides how to authenticate; a user provider retrieves user records.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Authentication",
+          "url": "https://laravel.com/php/docs/13.x/authentication"
+        }
+      ],
+      "id": "guard-user-provider",
+      "aliases": "Guard / user provider",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Authorization",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Decides whether a user is allowed to perform an action.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Authorization",
+          "url": "https://laravel.com/php/docs/13.x/authorization"
+        }
+      ],
+      "id": "authorization",
+      "aliases": "policy policies gate gates permissions access",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "authentication",
+          "label": "Uses identity from",
+          "source": "https://laravel.com/php/docs/13.x/authorization"
+        },
+        {
+          "id": "validation",
+          "label": "Different from",
+          "source": "https://laravel.com/php/docs/13.x/authorization"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Session / cookies",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Maintains state between requests; a session backend is configurable.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Session",
+          "url": "https://laravel.com/php/docs/13.x/session"
+        }
+      ],
+      "id": "session-cookies",
+      "aliases": "Session / cookies",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "CSRF protection",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Protects browser-authenticated actions from cross-site forged requests.",
+      "note": "",
+      "sources": [
+        {
+          "label": "CSRF",
+          "url": "https://laravel.com/php/docs/13.x/csrf"
+        }
+      ],
+      "id": "csrf-protection",
+      "aliases": "CSRF protection",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Password hashing",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Stores a one-way password representation and verifies submitted passwords.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Hashing",
+          "url": "https://laravel.com/php/docs/13.x/hashing"
+        }
+      ],
+      "id": "password-hashing",
+      "aliases": "Password hashing",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Encryption",
+      "group": "Requests & data",
+      "classification": "",
+      "summary": "Protects data that the application must later decrypt using its key.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Encryption",
+          "url": "https://laravel.com/php/docs/13.x/encryption"
+        }
+      ],
+      "id": "encryption",
+      "aliases": "Encryption",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Jobs",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "A unit of application work that can be dispatched.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Queues",
+          "url": "https://laravel.com/php/docs/13.x/queues"
+        }
+      ],
+      "id": "jobs",
+      "aliases": "Job",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "queues",
+          "label": "Can dispatch to",
+          "source": "https://laravel.com/php/docs/13.x/queues"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Queues",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Hand work to a worker so the request can finish sooner.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Queues",
+          "url": "https://laravel.com/php/docs/13.x/queues"
+        }
+      ],
+      "id": "queues",
+      "aliases": "queue workers background async jobs",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Optional. Background processing needs a configured backend and a running worker.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "jobs",
+          "label": "Processes",
+          "source": "https://laravel.com/php/docs/13.x/queues"
+        },
+        {
+          "id": "horizon",
+          "label": "Managed by, with Redis",
+          "source": "https://laravel.com/php/docs/13.x/queues"
+        },
+        {
+          "id": "redis",
+          "label": "Optional backend",
+          "source": "https://laravel.com/php/docs/13.x/queues"
+        }
+      ],
+      "use": "Send email or generate a PDF in the background.",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Event / listener",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Announces something happened and lets separate handlers react. Listeners may be queued.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Events",
+          "url": "https://laravel.com/php/docs/13.x/events"
+        }
+      ],
+      "id": "event-listener",
+      "aliases": "Event / listener",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Scheduler",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Expresses when commands/jobs should run; deployment must invoke the scheduler.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Scheduling",
+          "url": "https://laravel.com/php/docs/13.x/scheduling"
+        }
+      ],
+      "id": "scheduler",
+      "aliases": "cron schedule scheduled recurring tasks timer",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "jobs",
+          "label": "Can dispatch",
+          "source": "https://laravel.com/php/docs/13.x/scheduling"
+        },
+        {
+          "id": "artisan",
+          "label": "Can run",
+          "source": "https://laravel.com/php/docs/13.x/scheduling"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Broadcasting",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Sends server events to connected clients through a configured broadcaster.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Broadcasting",
+          "url": "https://laravel.com/php/docs/13.x/broadcasting"
+        }
+      ],
+      "id": "broadcasting",
+      "aliases": "Broadcasting",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Cache",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Reuses computed/retrieved values through interchangeable storage backends.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Cache",
+          "url": "https://laravel.com/php/docs/13.x/cache"
+        }
+      ],
+      "id": "cache",
+      "aliases": "Cache",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "redis",
+          "label": "Optional backend",
+          "source": "https://laravel.com/php/docs/13.x/cache"
+        },
+        {
+          "id": "facades",
+          "label": "Accessed through",
+          "source": "https://laravel.com/php/docs/13.x/cache"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Atomic lock",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Coordinates competing processes through a supported shared cache store.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Cache",
+          "url": "https://laravel.com/php/docs/13.x/cache#atomic-locks"
+        }
+      ],
+      "id": "atomic-lock",
+      "aliases": "Atomic lock",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Rate limiter",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Limits how often an action happens using cache-backed counters.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Rate limiting",
+          "url": "https://laravel.com/php/docs/13.x/rate-limiting"
+        }
+      ],
+      "id": "rate-limiter",
+      "aliases": "Rate limiter",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Storage",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Read and write files through one API, locally or in the cloud.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Filesystem",
+          "url": "https://laravel.com/php/docs/13.x/filesystem"
+        }
+      ],
+      "id": "storage",
+      "aliases": "filesystem disks upload photos files s3 adapter",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Included API. Remote storage may need an adapter and credentials.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "adapter",
+          "label": "Connects through",
+          "source": "https://laravel.com/php/docs/13.x/filesystem"
+        },
+        {
+          "id": "disks",
+          "label": "Configured as",
+          "source": "https://laravel.com/php/docs/13.x/filesystem"
+        },
+        {
+          "id": "media-library",
+          "label": "Extended by",
+          "source": "https://laravel.com/php/docs/13.x/filesystem"
+        }
+      ],
+      "use": "Upload photos, save documents, or download files.",
+      "example": "Storage::disk('s3')->put('photo.jpg', $photo);",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Image API",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Resizes/crops/encodes images; requires Intervention Image 4 and GD or Imagick.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Images",
+          "url": "https://laravel.com/php/docs/13.x/images"
+        }
+      ],
+      "id": "images",
+      "aliases": "resize crop images photos intervention gd imagick",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Search",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Core database full-text/vector APIs; this documentation topic is not a separate laravel/search package.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Search",
+          "url": "https://laravel.com/php/docs/13.x/search"
+        }
+      ],
+      "id": "search",
+      "aliases": "Search",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Vector search / embeddings",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Searches meaning using numeric representations; documented database requirements and AI SDK apply.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Search",
+          "url": "https://laravel.com/php/docs/13.x/search"
+        }
+      ],
+      "id": "vector-search-embeddings",
+      "aliases": "Vector search / embeddings",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Mail / mailable / transport",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Builds email messages and passes them to SMTP or a configured delivery provider.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Mail",
+          "url": "https://laravel.com/php/docs/13.x/mail"
+        }
+      ],
+      "id": "mail-mailable-transport",
+      "aliases": "Mail / mailable / transport",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Notification / channel",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Sends one application notification through selected channels such as mail or database.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Notifications",
+          "url": "https://laravel.com/php/docs/13.x/notifications"
+        }
+      ],
+      "id": "notification-channel",
+      "aliases": "Notification / channel",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "HTTP client",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Calls external APIs, with retries, timeouts, pooling, and testing fakes.",
+      "note": "",
+      "sources": [
+        {
+          "label": "HTTP client",
+          "url": "https://laravel.com/php/docs/13.x/http-client"
+        }
+      ],
+      "id": "http-client",
+      "aliases": "HTTP client",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Process API",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Runs and tests operating-system processes.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Processes",
+          "url": "https://laravel.com/php/docs/13.x/processes"
+        }
+      ],
+      "id": "process-api",
+      "aliases": "Process API",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Concurrency",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Executes independent PHP closures concurrently.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Concurrency",
+          "url": "https://laravel.com/php/docs/13.x/concurrency"
+        }
+      ],
+      "id": "concurrency",
+      "aliases": "Concurrency",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Collections / lazy collections",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Transforms groups of values; lazy collections can process values incrementally.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Collections",
+          "url": "https://laravel.com/php/docs/13.x/collections"
+        }
+      ],
+      "id": "collections-lazy-collections",
+      "aliases": "Collections / lazy collections",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Helpers / strings / dates",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Common utility operations available throughout the application.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Helpers",
+          "url": "https://laravel.com/php/docs/13.x/helpers"
+        }
+      ],
+      "id": "helpers-strings-dates",
+      "aliases": "Helpers / strings / dates",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Localization",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Selects translated strings and plural forms for the active locale.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Localization",
+          "url": "https://laravel.com/php/docs/13.x/localization"
+        }
+      ],
+      "id": "localization",
+      "aliases": "Localization",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Context",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Carries useful contextual data through request/job logging.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Context",
+          "url": "https://laravel.com/php/docs/13.x/context"
+        }
+      ],
+      "id": "context",
+      "aliases": "Context",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Logging / channels",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Sends diagnostic messages to configured destinations; Laravel integrates Monolog.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Logging",
+          "url": "https://laravel.com/php/docs/13.x/logging"
+        }
+      ],
+      "id": "logging-channels",
+      "aliases": "Logging / channels",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Exceptions / error reporting",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Reports failures and renders suitable HTTP error responses.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Errors",
+          "url": "https://laravel.com/php/docs/13.x/errors"
+        }
+      ],
+      "id": "exceptions-error-reporting",
+      "aliases": "Exceptions / error reporting",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Artisan",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Runs application commands and generates common classes.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Artisan",
+          "url": "https://laravel.com/php/docs/13.x/artisan"
+        }
+      ],
+      "id": "artisan",
+      "aliases": "Artisan",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Tests / fakes / mocks",
+      "group": "Capabilities",
+      "classification": "",
+      "summary": "Checks behavior while controlling databases, requests, and external interactions.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Testing",
+          "url": "https://laravel.com/php/docs/13.x/testing"
+        }
+      ],
+      "id": "tests-fakes-mocks",
+      "aliases": "Tests / fakes / mocks",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Framework concept",
+      "necessity": "Available in Laravel. Use it when your application needs it.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Cashier (Stripe)",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Subscription/billing integration with Stripe; Stripe remains the external payment service.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Cashier Stripe",
+          "url": "https://laravel.com/php/docs/billing"
+        }
+      ],
+      "id": "cashier-stripe",
+      "aliases": "Cashier (Stripe)",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Cashier (Paddle)",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Billing integration with Paddle; separate package from Stripe Cashier.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Cashier Paddle",
+          "url": "https://laravel.com/php/docs/13.x/cashier-paddle"
+        }
+      ],
+      "id": "cashier-paddle",
+      "aliases": "Cashier (Paddle)",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Dusk",
+      "group": "Official packages",
+      "classification": "Optional dev",
+      "summary": "Browser automation/testing. Current docs recommend Pest browser testing for new projects.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Dusk",
+          "url": "https://laravel.com/php/docs/13.x/dusk"
+        }
+      ],
+      "id": "dusk",
+      "aliases": "Dusk",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Envoy",
+      "group": "Official packages",
+      "classification": "Optional dev",
+      "summary": "Runs scripted remote-server tasks using Blade-like syntax. Distinct from hosted Envoyer.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Envoy",
+          "url": "https://laravel.com/php/docs/envoy"
+        }
+      ],
+      "id": "envoy",
+      "aliases": "Envoy",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Fortify",
+      "group": "Official packages",
+      "classification": "Optional; starter dependency",
+      "summary": "Supplies authentication routes/actions without supplying a frontend.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Fortify",
+          "url": "https://laravel.com/php/docs/13.x/fortify"
+        }
+      ],
+      "id": "fortify",
+      "aliases": "login register authentication password reset",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "authentication",
+          "label": "Extends",
+          "source": "https://laravel.com/php/docs/13.x/fortify"
+        },
+        {
+          "id": "blade",
+          "label": "Can supply UI with",
+          "source": "https://laravel.com/php/docs/13.x/fortify"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Folio",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Creates page routes from Blade template files.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Folio",
+          "url": "https://laravel.com/php/docs/13.x/folio"
+        }
+      ],
+      "id": "folio",
+      "aliases": "Folio",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Head",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Manages titles, metadata, social cards, and structured data with Blade, Livewire, or Inertia.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Head",
+          "url": "https://laravel.com/php/docs/head"
+        }
+      ],
+      "id": "head",
+      "aliases": "Head",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Homestead",
+      "group": "Official packages",
+      "classification": "Legacy",
+      "summary": "Vagrant development environment; explicitly no longer actively maintained.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Homestead",
+          "url": "https://laravel.com/php/docs/13.x/homestead"
+        }
+      ],
+      "id": "homestead",
+      "aliases": "Homestead",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Unmaintained",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Horizon",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Monitor and manage jobs running through Redis queues.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Horizon",
+          "url": "https://laravel.com/php/docs/13.x/horizon"
+        }
+      ],
+      "id": "horizon",
+      "aliases": "Horizon",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Requires Redis-backed Laravel queues.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "queues",
+          "label": "Requires",
+          "source": "https://laravel.com/php/docs/13.x/horizon"
+        },
+        {
+          "id": "redis",
+          "label": "Requires",
+          "source": "https://laravel.com/php/docs/13.x/horizon"
+        }
+      ],
+      "use": "See failed jobs, workload, and worker performance.",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Mix",
+      "group": "Official packages",
+      "classification": "Legacy",
+      "summary": "Webpack build wrapper; explicitly no longer actively maintained. Vite replaced it in new apps.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Mix",
+          "url": "https://laravel.com/php/docs/mix"
+        }
+      ],
+      "id": "mix",
+      "aliases": "Mix",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Unmaintained",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Octane",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Keeps the application in memory under FrankenPHP, RoadRunner, or Swoole/Open Swoole. Watch long-lived state.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Octane",
+          "url": "https://laravel.com/php/docs/13.x/octane"
+        }
+      ],
+      "id": "octane",
+      "aliases": "Octane",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Passport",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Makes the application an OAuth2 authorization server. Choose only when OAuth2 is needed.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Passport",
+          "url": "https://laravel.com/php/docs/13.x/passport"
+        }
+      ],
+      "id": "passport",
+      "aliases": "Passport",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "authentication",
+          "label": "Extends",
+          "source": "https://laravel.com/php/docs/13.x/passport"
+        },
+        {
+          "id": "sanctum",
+          "label": "Simpler option without OAuth2",
+          "source": "https://laravel.com/php/docs/13.x/passport"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Pennant",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Feature flags for controlled rollout and experiments.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Pennant",
+          "url": "https://laravel.com/php/docs/13.x/pennant"
+        }
+      ],
+      "id": "pennant",
+      "aliases": "Pennant",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Pint",
+      "group": "Official packages",
+      "classification": "Included dev tooling",
+      "summary": "Formats PHP code; built on PHP CS Fixer.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Pint",
+          "url": "https://laravel.com/php/docs/13.x/pint"
+        }
+      ],
+      "id": "pint",
+      "aliases": "Pint",
+      "availability": "Included tool",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Included in the inspected application skeleton; separate from framework code.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Precognition",
+      "group": "Official packages",
+      "classification": "Core support + client integration",
+      "summary": "Runs validation before submitting the actual action; controller methods do not execute during precognition.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Precognition",
+          "url": "https://laravel.com/php/docs/13.x/precognition"
+        }
+      ],
+      "id": "precognition",
+      "aliases": "Precognition",
+      "availability": "Built in",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Prompts",
+      "group": "Official packages",
+      "classification": "Included package",
+      "summary": "Builds interactive terminal forms for Artisan or other PHP commands.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Prompts",
+          "url": "https://laravel.com/php/docs/13.x/prompts"
+        }
+      ],
+      "id": "prompts",
+      "aliases": "Prompts",
+      "availability": "Included dependency",
+      "provider": "Laravel",
+      "kind": "Terminal UI library",
+      "necessity": "Installed as a dependency; normally managed for you.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Pulse",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Application performance/usage dashboard; its first-party storage needs MySQL, MariaDB, or PostgreSQL.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Pulse",
+          "url": "https://laravel.com/php/docs/13.x/pulse"
+        }
+      ],
+      "id": "pulse",
+      "aliases": "Pulse",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "telescope",
+          "label": "Compare detailed inspection",
+          "source": "https://laravel.com/php/docs/13.x/pulse"
+        },
+        {
+          "id": "nightwatch",
+          "label": "Compare hosted monitoring",
+          "source": "https://laravel.com/php/docs/13.x/pulse"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Reverb",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "A WebSocket server for live updates in your application.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Reverb",
+          "url": "https://laravel.com/php/docs/13.x/reverb"
+        }
+      ],
+      "id": "reverb",
+      "aliases": "Reverb",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "broadcasting",
+          "label": "Works with",
+          "source": "https://laravel.com/php/docs/13.x/reverb"
+        },
+        {
+          "id": "echo",
+          "label": "Browser client",
+          "source": "https://laravel.com/php/docs/13.x/reverb"
+        }
+      ],
+      "use": "Push chat messages or status changes to connected browsers.",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Sail",
+      "group": "Official packages",
+      "classification": "Optional dev",
+      "summary": "CLI and Docker Compose development environment; Docker containers are different from the service container.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Sail",
+          "url": "https://laravel.com/php/docs/13.x/sail"
+        }
+      ],
+      "id": "sail",
+      "aliases": "docker compose local environment containers",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "herd",
+          "label": "Alternative local setup",
+          "source": "https://laravel.com/php/docs/13.x/sail"
+        },
+        {
+          "id": "valet",
+          "label": "Alternative local setup",
+          "source": "https://laravel.com/php/docs/13.x/sail"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Sanctum",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Personal access tokens and first-party SPA cookie authentication; not an OAuth2 server.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Sanctum",
+          "url": "https://laravel.com/php/docs/13.x/sanctum"
+        }
+      ],
+      "id": "sanctum",
+      "aliases": "login authentication spa api token cookie",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "authentication",
+          "label": "Extends",
+          "source": "https://laravel.com/php/docs/13.x/sanctum"
+        },
+        {
+          "id": "passport",
+          "label": "Compare authentication needs",
+          "source": "https://laravel.com/php/docs/13.x/sanctum"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Scout",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Model search/index synchronization; database/collection engines or Algolia, Meilisearch, Typesense, Turbopuffer drivers.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Scout",
+          "url": "https://laravel.com/php/docs/13.x/scout"
+        }
+      ],
+      "id": "scout",
+      "aliases": "Scout",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Socialite",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Signs users in through external OAuth providers, such as GitHub or Google.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Socialite",
+          "url": "https://laravel.com/php/docs/13.x/socialite"
+        }
+      ],
+      "id": "socialite",
+      "aliases": "login google github social oauth sign in",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Telescope",
+      "group": "Official packages",
+      "classification": "Optional",
+      "summary": "Inspects individual requests, queries, exceptions, jobs, mail, and more; especially useful locally.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Telescope",
+          "url": "https://laravel.com/php/docs/13.x/telescope"
+        }
+      ],
+      "id": "telescope",
+      "aliases": "Telescope",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "pulse",
+          "label": "Compare overview metrics",
+          "source": "https://laravel.com/php/docs/13.x/telescope"
+        },
+        {
+          "id": "nightwatch",
+          "label": "Compare hosted monitoring",
+          "source": "https://laravel.com/php/docs/13.x/telescope"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Valet",
+      "group": "Official packages",
+      "classification": "Optional local tool",
+      "summary": "Lightweight macOS development web server with local .test domains.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Valet",
+          "url": "https://laravel.com/php/docs/13.x/valet"
+        }
+      ],
+      "id": "valet",
+      "aliases": "Valet",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "herd",
+          "label": "Alternative local setup",
+          "source": "https://laravel.com/php/docs/13.x/valet"
+        },
+        {
+          "id": "sail",
+          "label": "Alternative local setup",
+          "source": "https://laravel.com/php/docs/13.x/valet"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Laravel AI SDK (laravel/ai)",
+      "group": "Frontend & tools",
+      "classification": "Optional",
+      "summary": "Common API for model providers, agents, tools, structured output, images, audio, and embeddings.",
+      "note": "",
+      "sources": [
+        {
+          "label": "AI SDK",
+          "url": "https://laravel.com/php/docs/13.x/ai-sdk"
+        }
+      ],
+      "id": "laravel-ai-sdk-laravel-ai",
+      "aliases": "Laravel AI SDK (laravel/ai)",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Converse (laravel/converse)",
+      "group": "Frontend & tools",
+      "classification": "Optional",
+      "summary": "Connects bots to Slack, Telegram, GitHub, Teams, or web chat; integrates with the AI SDK.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Converse",
+          "url": "https://laravel.com/php/docs/13.x/converse"
+        }
+      ],
+      "id": "converse-laravel-converse",
+      "aliases": "Converse (laravel/converse)",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Laravel MCP",
+      "group": "Frontend & tools",
+      "classification": "Optional",
+      "summary": "Exposes application tools/resources/prompts through MCP and supports calling other MCP servers.",
+      "note": "",
+      "sources": [
+        {
+          "label": "MCP",
+          "url": "https://laravel.com/php/docs/13.x/mcp"
+        }
+      ],
+      "id": "laravel-mcp",
+      "aliases": "Laravel MCP",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Boost",
+      "group": "Frontend & tools",
+      "classification": "Optional dev",
+      "summary": "Gives coding agents Laravel documentation, tools, guidelines, and skills. It assists development.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Boost",
+          "url": "https://laravel.com/php/docs/13.x/boost"
+        }
+      ],
+      "id": "boost",
+      "aliases": "Boost",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Agent Kit",
+      "group": "Frontend & tools",
+      "classification": "Starter",
+      "summary": "Combines AI SDK, Converse, and MCP for agent projects; no web frontend or user authentication.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Agent Kit",
+          "url": "https://laravel.com/php/docs/13.x/agent-kit"
+        }
+      ],
+      "id": "agent-kit",
+      "aliases": "Agent Kit",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Inertia",
+      "group": "Frontend & tools",
+      "classification": "Optional framework/adapters",
+      "summary": "Connect Laravel routes to React, Vue, or Svelte pages.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Inertia",
+          "url": "https://laravel.com/inertia"
+        }
+      ],
+      "id": "inertia",
+      "aliases": "Inertia",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Frontend bridge",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "routes",
+          "label": "Uses",
+          "source": "https://laravel.com/inertia"
+        },
+        {
+          "id": "livewire",
+          "label": "Alternative frontend approach",
+          "source": "https://laravel.com/inertia"
+        },
+        {
+          "id": "react-vue-svelte",
+          "label": "Choose one frontend",
+          "source": "https://laravel.com/inertia"
+        }
+      ],
+      "use": "Build a JavaScript frontend without a separate API.",
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Livewire",
+      "group": "Frontend & tools",
+      "classification": "Optional framework",
+      "summary": "Build interactive interfaces with PHP and Blade.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Livewire",
+          "url": "https://livewire.laravel.com/"
+        },
+        {
+          "label": "Frontend",
+          "url": "https://laravel.com/php/docs/13.x/frontend"
+        }
+      ],
+      "id": "livewire",
+      "aliases": "reactive components php frontend interactive",
+      "availability": "Add on",
+      "provider": "Laravel ecosystem",
+      "kind": "Frontend framework",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "blade",
+          "label": "Requires",
+          "source": "https://livewire.laravel.com/"
+        },
+        {
+          "id": "alpine-js",
+          "label": "Includes",
+          "source": "https://livewire.laravel.com/"
+        },
+        {
+          "id": "flux-ui",
+          "label": "Works with",
+          "source": "https://livewire.laravel.com/"
+        },
+        {
+          "id": "inertia",
+          "label": "Alternative frontend approach",
+          "source": "https://livewire.laravel.com/"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Alpine.js",
+      "group": "Frontend & tools",
+      "classification": "Livewire ecosystem",
+      "summary": "Lightweight browser interactivity; Livewire ships with it. Avoid adding a second copy blindly.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Livewire",
+          "url": "https://livewire.laravel.com/"
+        }
+      ],
+      "id": "alpine-js",
+      "aliases": "Alpine.js",
+      "availability": "Add on",
+      "provider": "Alpine",
+      "kind": "Browser library",
+      "necessity": "Included with Livewire. Not required by Laravel itself.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Flux UI",
+      "group": "Frontend & tools",
+      "classification": "Livewire ecosystem; free/paid components",
+      "summary": "Component library from the Livewire/Alpine team; used by Laravel's Livewire starter. React beta also appears on its site.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Flux",
+          "url": "https://fluxui.dev/"
+        }
+      ],
+      "id": "flux-ui",
+      "aliases": "Flux UI",
+      "availability": "Add on",
+      "provider": "Livewire ecosystem",
+      "kind": "UI library",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Volt",
+      "group": "Frontend & tools",
+      "classification": "Historical/add-on",
+      "summary": "Single-file Livewire approach. Livewire 4 supports class-based single-file components directly and documents migration from Volt.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Livewire upgrade",
+          "url": "https://livewire.laravel.com/docs/4.x/upgrading#upgrading-volt"
+        }
+      ],
+      "id": "volt",
+      "aliases": "Volt",
+      "availability": "Add on",
+      "provider": "Livewire ecosystem",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Older approach",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Blaze",
+      "group": "Frontend & tools",
+      "classification": "Optional Livewire ecosystem",
+      "summary": "Optimizes Blade component compilation/rendering; separate livewire/blaze package.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Blaze",
+          "url": "https://blazephp.dev/"
+        }
+      ],
+      "id": "blaze",
+      "aliases": "Blaze",
+      "availability": "Add on",
+      "provider": "Livewire ecosystem",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Echo",
+      "group": "Frontend & tools",
+      "classification": "Optional JS package",
+      "summary": "Browser-side broadcasting subscriptions; pairs with Reverb or another broadcaster.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Broadcasting",
+          "url": "https://laravel.com/php/docs/13.x/broadcasting"
+        }
+      ],
+      "id": "echo",
+      "aliases": "Echo",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "broadcasting",
+          "label": "Subscribes to",
+          "source": "https://laravel.com/php/docs/13.x/broadcasting"
+        },
+        {
+          "id": "reverb",
+          "label": "Works with",
+          "source": "https://laravel.com/php/docs/13.x/broadcasting"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Echo React / Vue / Svelte helpers",
+      "group": "Frontend & tools",
+      "classification": "Optional JS integrations",
+      "summary": "Framework-specific wrappers for Echo subscriptions.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Broadcasting",
+          "url": "https://laravel.com/php/docs/13.x/broadcasting"
+        }
+      ],
+      "id": "echo-react-vue-svelte-helpers",
+      "aliases": "Echo React / Vue / Svelte helpers",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Laravel Vite plugin",
+      "group": "Frontend & tools",
+      "classification": "Included build integration",
+      "summary": "Connects external Vite asset tooling to Laravel development and Blade asset loading.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Vite",
+          "url": "https://laravel.com/php/docs/13.x/vite"
+        }
+      ],
+      "id": "laravel-vite-plugin",
+      "aliases": "Laravel Vite plugin",
+      "availability": "Included tool",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Included in the inspected application skeleton; separate from framework code.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Wayfinder + Vite plugin",
+      "group": "Frontend & tools",
+      "classification": "Optional; beta",
+      "summary": "Generates typed TypeScript functions for Laravel controllers/routes. README explicitly marks its API beta.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Wayfinder",
+          "url": "https://github.com/laravel/wayfinder"
+        }
+      ],
+      "id": "wayfinder-vite-plugin",
+      "aliases": "Wayfinder + Vite plugin",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Tinker",
+      "group": "Frontend & tools",
+      "classification": "Included package",
+      "summary": "Interactive PHP shell with the application loaded.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Artisan",
+          "url": "https://laravel.com/php/docs/13.x/artisan#tinker"
+        }
+      ],
+      "id": "tinker",
+      "aliases": "Tinker",
+      "availability": "Included tool",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Included in the inspected application skeleton; separate from framework code.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Pail",
+      "group": "Frontend & tools",
+      "classification": "Included dev tooling",
+      "summary": "Streams and filters application logs in the terminal.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Pail",
+          "url": "https://github.com/laravel/pail"
+        }
+      ],
+      "id": "pail",
+      "aliases": "Pail",
+      "availability": "Included tool",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Included in the inspected application skeleton; separate from framework code.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "PAO",
+      "group": "Frontend & tools",
+      "classification": "Included dev tooling",
+      "summary": "Condenses PHP tool output for AI agents, while preserving normal human terminal output.",
+      "note": "",
+      "sources": [
+        {
+          "label": "PAO",
+          "url": "https://github.com/laravel/pao"
+        }
+      ],
+      "id": "pao",
+      "aliases": "PAO",
+      "availability": "Included tool",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Included in the inspected application skeleton; separate from framework code.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Multiplex",
+      "group": "Frontend & tools",
+      "classification": "Optional skeleton dependency",
+      "summary": "Tabbed terminal interface for running several development commands.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Multiplex",
+          "url": "https://github.com/laravel/multiplex"
+        }
+      ],
+      "id": "multiplex",
+      "aliases": "Multiplex",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Roster",
+      "group": "Frontend & tools",
+      "classification": "Supporting library",
+      "summary": "Detects packages and approaches used in a Laravel project.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Roster",
+          "url": "https://github.com/laravel/roster"
+        }
+      ],
+      "id": "roster",
+      "aliases": "Roster",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Serializable Closure",
+      "group": "Frontend & tools",
+      "classification": "Supporting library",
+      "summary": "Serializes PHP closures for capabilities that need to transport/store them.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://github.com/laravel/serializable-closure"
+        }
+      ],
+      "id": "serializable-closure",
+      "aliases": "Serializable Closure",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Laravel CLI / older Installer",
+      "group": "Frontend & tools",
+      "classification": "Local tool",
+      "summary": "Creates projects; current CLI replaces the older Composer installer workflow and may conflict on PATH.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Installation",
+          "url": "https://laravel.com/php/docs/13.x#installing-php-and-the-laravel-cli"
+        }
+      ],
+      "id": "laravel-cli-older-installer",
+      "aliases": "Laravel CLI / older Installer",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "React starter",
+      "group": "Starter kits",
+      "classification": "",
+      "summary": "Laravel + Inertia + React + TypeScript + Tailwind + shadcn/ui.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Starter kits",
+          "url": "https://laravel.com/php/docs/13.x/starter-kits"
+        }
+      ],
+      "id": "react-starter",
+      "aliases": "React",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Starter kit",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Vue starter",
+      "group": "Starter kits",
+      "classification": "",
+      "summary": "Laravel + Inertia + Vue + TypeScript + Tailwind + shadcn-vue.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Starter kits",
+          "url": "https://laravel.com/php/docs/13.x/starter-kits"
+        }
+      ],
+      "id": "vue-starter",
+      "aliases": "Vue",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Starter kit",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Svelte starter",
+      "group": "Starter kits",
+      "classification": "",
+      "summary": "Laravel + Inertia + Svelte + TypeScript + Tailwind + shadcn-svelte.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Starter kits",
+          "url": "https://laravel.com/php/docs/13.x/starter-kits"
+        }
+      ],
+      "id": "svelte-starter",
+      "aliases": "Svelte",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Starter kit",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Livewire starter",
+      "group": "Starter kits",
+      "classification": "",
+      "summary": "Laravel + Livewire + Tailwind + Flux UI.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Starter kits",
+          "url": "https://laravel.com/php/docs/13.x/starter-kits"
+        }
+      ],
+      "id": "livewire-starter",
+      "aliases": "Livewire",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Starter kit",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "WorkOS variants starter",
+      "group": "Starter kits",
+      "classification": "",
+      "summary": "Starter authentication connected to an external identity service.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Starter kits",
+          "url": "https://laravel.com/php/docs/13.x/starter-kits#workos"
+        }
+      ],
+      "id": "workos-variants-starter",
+      "aliases": "WorkOS variants",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Starter kit",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Agent Kit starter",
+      "group": "Starter kits",
+      "classification": "",
+      "summary": "Bot/agent starting point, distinct from authenticated web UI starters.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Agent Kit",
+          "url": "https://laravel.com/php/docs/13.x/agent-kit"
+        }
+      ],
+      "id": "agent-kit-starter",
+      "aliases": "Agent Kit",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Starter kit",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Breeze starter",
+      "group": "Starter kits",
+      "classification": "",
+      "summary": "Older minimal authentication scaffolding; README targets Laravel 11.x and prior.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Breeze",
+          "url": "https://github.com/laravel/breeze"
+        }
+      ],
+      "id": "breeze-starter",
+      "aliases": "Breeze",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Starter kit",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Older approach",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Jetstream starter",
+      "group": "Starter kits",
+      "classification": "",
+      "summary": "Older application scaffolding; README directs new projects to current kits and targets 11.x/prior.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Jetstream",
+          "url": "https://github.com/laravel/jetstream"
+        }
+      ],
+      "id": "jetstream-starter",
+      "aliases": "Jetstream",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Starter kit",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Older approach",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Laravel UI starter",
+      "group": "Starter kits",
+      "classification": "",
+      "summary": "Legacy Bootstrap authentication scaffolding. Its old recommendation of Breeze/Jetstream is superseded by current kit docs.",
+      "note": "",
+      "sources": [
+        {
+          "label": "UI",
+          "url": "https://github.com/laravel/ui"
+        }
+      ],
+      "id": "laravel-ui-starter",
+      "aliases": "Laravel UI",
+      "availability": "Add on",
+      "provider": "Laravel",
+      "kind": "Starter kit",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Older approach",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Cloud",
+      "group": "Products",
+      "classification": "",
+      "summary": "Managed application deployment, compute, workers, storage, and databases.",
+      "note": "Active; now supports multiple languages/frameworks, not only Laravel PHP.",
+      "sources": [
+        {
+          "label": "Cloud",
+          "url": "https://laravel.com/cloud"
+        }
+      ],
+      "id": "cloud",
+      "aliases": "Cloud",
+      "availability": "External",
+      "provider": "Laravel",
+      "kind": "Product",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "forge",
+          "label": "Alternative deployment model",
+          "source": "https://laravel.com/cloud"
+        },
+        {
+          "id": "nightwatch",
+          "label": "Works with",
+          "source": "https://laravel.com/cloud"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Forge",
+      "group": "Products",
+      "classification": "",
+      "summary": "Provisions/manages servers and deployments while retaining server control.",
+      "note": "Active; current offering includes Laravel VPS and zero-downtime deployment.",
+      "sources": [
+        {
+          "label": "Forge",
+          "url": "https://laravel.com/forge"
+        }
+      ],
+      "id": "forge",
+      "aliases": "Forge",
+      "availability": "External",
+      "provider": "Laravel",
+      "kind": "Product",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "cloud",
+          "label": "Alternative deployment model",
+          "source": "https://laravel.com/forge"
+        },
+        {
+          "id": "envoyer",
+          "label": "Related deployment tool",
+          "source": "https://laravel.com/forge"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Laravel VPS",
+      "group": "Products",
+      "classification": "",
+      "summary": "Server offering available through Forge.",
+      "note": "Infrastructure product; distinct from framework code and Cloud's managed app model.",
+      "sources": [
+        {
+          "label": "Forge",
+          "url": "https://laravel.com/forge"
+        }
+      ],
+      "id": "laravel-vps",
+      "aliases": "Laravel VPS",
+      "availability": "External",
+      "provider": "Laravel",
+      "kind": "Product",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Nightwatch",
+      "group": "Products",
+      "classification": "",
+      "summary": "Hosted monitoring for Laravel requests, jobs, exceptions, and performance.",
+      "note": "Active; works regardless of deployment platform.",
+      "sources": [
+        {
+          "label": "Nightwatch",
+          "url": "https://laravel.com/nightwatch"
+        }
+      ],
+      "id": "nightwatch",
+      "aliases": "Nightwatch",
+      "availability": "External",
+      "provider": "Laravel",
+      "kind": "Product",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Herd",
+      "group": "Products",
+      "classification": "",
+      "summary": "Native local development environment and optional paid capabilities.",
+      "note": "Active on macOS/Windows; current site also supports Laravel Rust/Go. Not production hosting.",
+      "sources": [
+        {
+          "label": "Herd",
+          "url": "https://herd.laravel.com/"
+        }
+      ],
+      "id": "herd",
+      "aliases": "Herd / Herd Pro",
+      "availability": "External",
+      "provider": "Laravel",
+      "kind": "Product",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "sail",
+          "label": "Alternative local setup",
+          "source": "https://herd.laravel.com/"
+        },
+        {
+          "id": "valet",
+          "label": "Alternative local setup",
+          "source": "https://herd.laravel.com/"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Vapor",
+      "group": "Products",
+      "classification": "",
+      "summary": "AWS-powered serverless Laravel deployment platform.",
+      "note": "No new signups; landing page directs teams toward Cloud. No shutdown date verified.",
+      "sources": [
+        {
+          "label": "Vapor",
+          "url": "https://vapor.laravel.com/"
+        }
+      ],
+      "id": "vapor",
+      "aliases": "Vapor",
+      "availability": "External",
+      "provider": "Laravel",
+      "kind": "Product",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "No new signups",
+      "related": [
+        {
+          "id": "cloud",
+          "label": "Current deployment option",
+          "source": "https://vapor.laravel.com/"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Envoyer",
+      "group": "Products",
+      "classification": "",
+      "summary": "Hosted deployment orchestration for PHP servers.",
+      "note": "Signup/pricing still present; do not confuse with Envoy or infer retirement from Forge feature overlap.",
+      "sources": [
+        {
+          "label": "Envoyer",
+          "url": "https://envoyer.io/"
+        }
+      ],
+      "id": "envoyer",
+      "aliases": "Envoyer",
+      "availability": "External",
+      "provider": "Laravel",
+      "kind": "Product",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Nova",
+      "group": "Products",
+      "classification": "",
+      "summary": "Licensed administration panel integrated with Eloquent and policies.",
+      "note": "Purchase/docs active. Distinct from open-source Filament.",
+      "sources": [
+        {
+          "label": "Nova",
+          "url": "https://nova.laravel.com/"
+        }
+      ],
+      "id": "nova",
+      "aliases": "Nova",
+      "availability": "External",
+      "provider": "Laravel",
+      "kind": "Product",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Spark",
+      "group": "Products",
+      "classification": "",
+      "summary": "Licensed subscription billing portal for Laravel applications.",
+      "note": "Purchase page active; supports Stripe/Paddle. Its page still names older kits, so current kit docs govern new scaffolding choices.",
+      "sources": [
+        {
+          "label": "Spark",
+          "url": "https://spark.laravel.com/"
+        }
+      ],
+      "id": "spark",
+      "aliases": "Spark",
+      "availability": "External",
+      "provider": "Laravel",
+      "kind": "Product",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Filament",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Open-source framework for admin panels and business software; built around Laravel/Livewire.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Filament",
+          "url": "https://filamentphp.com/"
+        },
+        {
+          "label": "Livewire",
+          "url": "https://livewire.laravel.com/"
+        }
+      ],
+      "id": "filament",
+      "aliases": "Filament",
+      "availability": "Add on",
+      "provider": "Community",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Pest",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "PHP test framework with concise tests, browser tests, and AI evaluations; homepage currently advertises Pest 5.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Pest",
+          "url": "https://pestphp.com/"
+        }
+      ],
+      "id": "pest",
+      "aliases": "Pest",
+      "availability": "Add on",
+      "provider": "Community",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "PHPUnit / Mockery / Faker / Collision",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Testing runner, mocking, sample data, and terminal error tooling present in the inspected skeleton.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Skeleton dependencies",
+          "url": "https://github.com/laravel/laravel/blob/13.x/composer.json"
+        }
+      ],
+      "id": "phpunit-mockery-faker-collision",
+      "aliases": "PHPUnit / Mockery / Faker / Collision",
+      "availability": "Included tool",
+      "provider": "Community",
+      "kind": "Development tools",
+      "necessity": "Included in the inspected application skeleton; separate from framework code.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Larastan / PHPStan",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Laravel-aware static analysis: finds code/type issues without exercising every path.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Larastan",
+          "url": "https://github.com/larastan/larastan"
+        }
+      ],
+      "id": "larastan-phpstan",
+      "aliases": "Larastan / PHPStan",
+      "availability": "Add on",
+      "provider": "Community",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Debugbar",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Development toolbar integrating PHP Debug Bar. Current package is fruitcake/laravel-debugbar; old Barry vd. Heuvel URL redirects.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Debugbar",
+          "url": "https://github.com/fruitcake/laravel-debugbar"
+        }
+      ],
+      "id": "debugbar",
+      "aliases": "Debugbar",
+      "availability": "Add on",
+      "provider": "Community",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Ziggy",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Tighten's JavaScript route helper using Laravel's named routes. An alternative/complement to typed route tooling depending on project.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Ziggy",
+          "url": "https://github.com/tighten/ziggy"
+        }
+      ],
+      "id": "ziggy",
+      "aliases": "Ziggy",
+      "availability": "Add on",
+      "provider": "Community",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Laravel Excel",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Spreadsheet import/export ecosystem, maintained separately from Laravel.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Laravel Excel",
+          "url": "https://docs.laravel-excel.com/4.x/"
+        }
+      ],
+      "id": "laravel-excel",
+      "aliases": "Laravel Excel",
+      "availability": "Add on",
+      "provider": "Community",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Statamic",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Laravel-based CMS for content-driven sites.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Statamic",
+          "url": "https://statamic.com/"
+        }
+      ],
+      "id": "statamic",
+      "aliases": "Statamic",
+      "availability": "Add on",
+      "provider": "Community",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Sentry",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "External error/performance monitoring with a Laravel integration.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Sentry Laravel",
+          "url": "https://docs.sentry.io/platforms/php/guides/laravel/"
+        }
+      ],
+      "id": "sentry",
+      "aliases": "Sentry",
+      "availability": "Add on",
+      "provider": "Community",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Flare",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Spatie's hosted error/performance/log monitoring product.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Flare",
+          "url": "https://flareapp.io/"
+        }
+      ],
+      "id": "flare",
+      "aliases": "Flare",
+      "availability": "Add on",
+      "provider": "Community",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Socialite Providers",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Community adapters adding authentication providers beyond Socialite's built-in list.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Socialite",
+          "url": "https://laravel.com/php/docs/13.x/socialite"
+        }
+      ],
+      "id": "socialite-providers",
+      "aliases": "Socialite Providers",
+      "availability": "Add on",
+      "provider": "Community",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "MongoDB Laravel integration",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "mongodb/laravel-mongodb, officially maintained by MongoDB; not built-in SQL Eloquent support.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Database",
+          "url": "https://laravel.com/php/docs/13.x/database"
+        }
+      ],
+      "id": "mongodb-laravel-integration",
+      "aliases": "MongoDB Laravel integration",
+      "availability": "Add on",
+      "provider": "Community",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Spatie Permission",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Adds stored roles and permissions that integrate with Laravel authorization.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Permission",
+          "url": "https://spatie.be/docs/laravel-permission/v8/introduction"
+        }
+      ],
+      "id": "permission",
+      "aliases": "Spatie Permission",
+      "availability": "Add on",
+      "provider": "Spatie",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "authorization",
+          "label": "Works with",
+          "source": "https://spatie.be/docs/laravel-permission/v8/introduction"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Media Library",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Associates files with Eloquent models and uses Laravel Storage disks; optional Pro adds upload-management UI.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Media Library",
+          "url": "https://spatie.be/docs/laravel-medialibrary/v11/introduction"
+        }
+      ],
+      "id": "media-library",
+      "aliases": "spatie medialibrary upload photos images files",
+      "availability": "Add on",
+      "provider": "Spatie",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [
+        {
+          "id": "models",
+          "label": "Requires",
+          "source": "https://spatie.be/docs/laravel-medialibrary/v11/introduction"
+        },
+        {
+          "id": "storage",
+          "label": "Uses",
+          "source": "https://spatie.be/docs/laravel-medialibrary/v11/introduction"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Spatie Activitylog",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Records application/user activity.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Spatie packages",
+          "url": "https://spatie.be/docs"
+        }
+      ],
+      "id": "spatie-activitylog",
+      "aliases": "Spatie Activitylog",
+      "availability": "Add on",
+      "provider": "Spatie",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Spatie Backup",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Creates application backups.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Spatie packages",
+          "url": "https://spatie.be/docs"
+        }
+      ],
+      "id": "spatie-backup",
+      "aliases": "Spatie Backup",
+      "availability": "Add on",
+      "provider": "Spatie",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Spatie Data",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Defines structured data objects.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Spatie packages",
+          "url": "https://spatie.be/docs"
+        }
+      ],
+      "id": "spatie-data",
+      "aliases": "Spatie Data",
+      "availability": "Add on",
+      "provider": "Spatie",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Spatie Query Builder",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Builds Eloquent queries from API request filters and sorts.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Spatie packages",
+          "url": "https://spatie.be/docs"
+        }
+      ],
+      "id": "spatie-query-builder",
+      "aliases": "Spatie Query Builder",
+      "availability": "Add on",
+      "provider": "Spatie",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Spatie Health",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Checks application/service health.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Spatie packages",
+          "url": "https://spatie.be/docs"
+        }
+      ],
+      "id": "spatie-health",
+      "aliases": "Spatie Health",
+      "availability": "Add on",
+      "provider": "Spatie",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Spatie Multitenancy",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Supports applications serving multiple tenants.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Spatie packages",
+          "url": "https://spatie.be/docs"
+        }
+      ],
+      "id": "spatie-multitenancy",
+      "aliases": "Spatie Multitenancy",
+      "availability": "Add on",
+      "provider": "Spatie",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Spatie Event Sourcing",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Models application state from recorded events.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Spatie packages",
+          "url": "https://spatie.be/docs"
+        }
+      ],
+      "id": "spatie-event-sourcing",
+      "aliases": "Spatie Event Sourcing",
+      "availability": "Add on",
+      "provider": "Spatie",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Spatie PDF / Response Cache",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Generates PDFs / caches full responses; separate optional packages.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Spatie packages",
+          "url": "https://spatie.be/docs"
+        }
+      ],
+      "id": "spatie-pdf-response-cache",
+      "aliases": "Spatie PDF / Response Cache",
+      "availability": "Add on",
+      "provider": "Spatie",
+      "kind": "Package / tool",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "React / Vue / Svelte",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "External frontend technologies used through Inertia or a separate API.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Inertia",
+          "url": "https://laravel.com/inertia"
+        }
+      ],
+      "id": "react-vue-svelte",
+      "aliases": "React / Vue / Svelte",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Tailwind / shadcn variants",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "External styling/component tools selected by starters, not Laravel core.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Starter kits",
+          "url": "https://laravel.com/php/docs/13.x/starter-kits"
+        }
+      ],
+      "id": "tailwind-shadcn-variants",
+      "aliases": "Tailwind / shadcn variants",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Vite / Node / npm / Bun",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Frontend build/runtime/package tools; Laravel provides integration.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Vite",
+          "url": "https://laravel.com/php/docs/13.x/vite"
+        },
+        {
+          "label": "Installation",
+          "url": "https://laravel.com/php/docs/13.x"
+        }
+      ],
+      "id": "vite-node-npm-bun",
+      "aliases": "Vite / Node / npm / Bun",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "SQLite / PostgreSQL / MySQL / MariaDB / SQL Server",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "External database engines with first-party Laravel SQL support.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Database",
+          "url": "https://laravel.com/php/docs/13.x/database"
+        }
+      ],
+      "id": "sqlite-postgresql-mysql-mariadb-sql-server",
+      "aliases": "SQLite / PostgreSQL / MySQL / MariaDB / SQL Server",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Redis / Memcached",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "External stores used through features such as cache; Redis can also back queues.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Cache",
+          "url": "https://laravel.com/php/docs/13.x/cache"
+        },
+        {
+          "label": "Queues",
+          "url": "https://laravel.com/php/docs/13.x/queues"
+        }
+      ],
+      "id": "redis-stores",
+      "aliases": "Redis / Memcached",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "S3 / SFTP / local storage / Flysystem",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Storage destinations/protocols and the abstraction library underneath Laravel Storage.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Filesystem",
+          "url": "https://laravel.com/php/docs/13.x/filesystem"
+        }
+      ],
+      "id": "s3-sftp-local-storage-flysystem",
+      "aliases": "S3 / SFTP / local storage / Flysystem",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Algolia / Meilisearch / Typesense / Turbopuffer",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "External search services/engines connected through Scout drivers.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Scout",
+          "url": "https://laravel.com/php/docs/13.x/scout"
+        }
+      ],
+      "id": "algolia-meilisearch-typesense-turbopuffer",
+      "aliases": "Algolia / Meilisearch / Typesense / Turbopuffer",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Stripe / Paddle",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Payment services wrapped by the corresponding Cashier integration.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Stripe Cashier",
+          "url": "https://laravel.com/php/docs/billing"
+        },
+        {
+          "label": "Paddle Cashier",
+          "url": "https://laravel.com/php/docs/13.x/cashier-paddle"
+        }
+      ],
+      "id": "stripe-paddle",
+      "aliases": "Stripe / Paddle",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "SMTP / Mailgun / Postmark / Resend / SES / Cloudflare",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "External mail delivery transports/services supported by Laravel's mail integration.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Mail",
+          "url": "https://laravel.com/php/docs/13.x/mail"
+        }
+      ],
+      "id": "smtp-mailgun-postmark-resend-ses-cloudflare",
+      "aliases": "SMTP / Mailgun / Postmark / Resend / SES / Cloudflare",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Carbon",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Date/time library encountered through Laravel date helpers and model date values.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Helpers",
+          "url": "https://laravel.com/php/docs/13.x/helpers#dates-and-time"
+        }
+      ],
+      "id": "carbon",
+      "aliases": "Carbon",
+      "availability": "Included dependency",
+      "provider": "Carbon",
+      "kind": "Library",
+      "necessity": "Installed as a dependency; normally managed for you.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Symfony Mailer / Monolog / Guzzle",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Libraries underneath Laravel mail/logging/HTTP capabilities.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Mail",
+          "url": "https://laravel.com/php/docs/13.x/mail"
+        },
+        {
+          "label": "Logging",
+          "url": "https://laravel.com/php/docs/13.x/logging"
+        },
+        {
+          "label": "HTTP client",
+          "url": "https://laravel.com/php/docs/13.x/http-client"
+        }
+      ],
+      "id": "symfony-mailer-monolog-guzzle",
+      "aliases": "Symfony Mailer / Monolog / Guzzle",
+      "availability": "Included dependency",
+      "provider": "Community",
+      "kind": "Libraries",
+      "necessity": "Installed as a dependency; normally managed for you.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Intervention Image / GD / Imagick",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Image library and PHP image-processing extensions powering the image API.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Images",
+          "url": "https://laravel.com/php/docs/13.x/images"
+        }
+      ],
+      "id": "intervention-image-gd-imagick",
+      "aliases": "Intervention Image / GD / Imagick",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "Docker / Vagrant / Nginx",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "External container, VM, and web-server tooling used by local/deployment products.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Sail",
+          "url": "https://laravel.com/php/docs/13.x/sail"
+        },
+        {
+          "label": "Homestead",
+          "url": "https://laravel.com/php/docs/13.x/homestead"
+        },
+        {
+          "label": "Valet",
+          "url": "https://laravel.com/php/docs/13.x/valet"
+        }
+      ],
+      "id": "docker-vagrant-nginx",
+      "aliases": "Docker / Vagrant / Nginx",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "FrankenPHP / RoadRunner / Swoole",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Application servers used by Octane; not replacements for Laravel's application code.",
+      "note": "",
+      "sources": [
+        {
+          "label": "Octane",
+          "url": "https://laravel.com/php/docs/13.x/octane"
+        }
+      ],
+      "id": "frankenphp-roadrunner-swoole",
+      "aliases": "FrankenPHP / RoadRunner / Swoole",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "name": "OpenAI / Anthropic / Gemini and other AI vendors",
+      "group": "Community & integrations",
+      "classification": "",
+      "summary": "Model providers reached through AI SDK integrations; provider capability support varies.",
+      "note": "",
+      "sources": [
+        {
+          "label": "AI SDK",
+          "url": "https://laravel.com/php/docs/13.x/ai-sdk"
+        }
+      ],
+      "id": "openai-anthropic-gemini-and-other-ai-vendors",
+      "aliases": "OpenAI / Anthropic / Gemini and other AI vendors",
+      "availability": "External",
+      "provider": "Community",
+      "kind": "Library / infrastructure",
+      "necessity": "Optional. Add it when you need this capability.",
+      "status": "Current",
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "id": "models",
+      "name": "Models",
+      "group": "Requests & data",
+      "kind": "Application code",
+      "provider": "Laravel",
+      "availability": "Your code",
+      "status": "Current",
+      "summary": "Classes representing the records your application works with.",
+      "use": "Define how a Post or User behaves and relates to other records.",
+      "necessity": "Write models when using Eloquent.",
+      "aliases": "model eloquent orm entity record",
+      "example": "class Post extends Model { }",
+      "sources": [
+        {
+          "label": "Eloquent models",
+          "url": "https://laravel.com/php/docs/13.x/eloquent"
+        }
+      ],
+      "related": [
+        {
+          "id": "eloquent",
+          "label": "Uses",
+          "source": "https://laravel.com/php/docs/13.x/eloquent"
+        },
+        {
+          "id": "migrations",
+          "label": "Different from",
+          "source": "https://laravel.com/php/docs/13.x/migrations"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "group": "Community & integrations",
+      "kind": "Infrastructure",
+      "provider": "Redis",
+      "availability": "External",
+      "status": "Current",
+      "summary": "An external data store that can power Laravel queues and cache.",
+      "necessity": "Optional for Laravel. Required when using Horizon.",
+      "aliases": "queue backend cache key value store",
+      "sources": [
+        {
+          "label": "Redis",
+          "url": "https://laravel.com/php/docs/13.x/redis"
+        }
+      ],
+      "related": [
+        {
+          "id": "horizon",
+          "label": "Required by",
+          "source": "https://laravel.com/php/docs/13.x/horizon"
+        },
+        {
+          "id": "queues",
+          "label": "Can back",
+          "source": "https://laravel.com/php/docs/13.x/queues"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "id": "disks",
+      "name": "Disks",
+      "group": "Capabilities",
+      "kind": "Configuration",
+      "provider": "Laravel",
+      "availability": "Built in",
+      "status": "Current",
+      "summary": "Named storage configurations, each with a driver and a location.",
+      "necessity": "Configure a disk for each storage destination you need.",
+      "aliases": "filesystem storage local s3 bucket",
+      "sources": [
+        {
+          "label": "Filesystem disks",
+          "url": "https://laravel.com/php/docs/13.x/filesystem"
+        }
+      ],
+      "related": [
+        {
+          "id": "storage",
+          "label": "Configures",
+          "source": "https://laravel.com/php/docs/13.x/filesystem"
+        },
+        {
+          "id": "driver",
+          "label": "Selects",
+          "source": "https://laravel.com/php/docs/13.x/filesystem"
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "id": "laravel-rust",
+      "name": "Laravel Rust",
+      "group": "Other languages",
+      "kind": "Framework",
+      "provider": "Laravel",
+      "availability": "External",
+      "status": "Current",
+      "summary": "A separate Laravel framework implemented in Rust.",
+      "necessity": "An alternative language framework; PHP packages are not interchangeable.",
+      "aliases": "rust framework",
+      "sources": [
+        {
+          "label": "Laravel Rust",
+          "url": "https://laravel.com/rust"
+        }
+      ],
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    },
+    {
+      "id": "laravel-go",
+      "name": "Laravel Go",
+      "group": "Other languages",
+      "kind": "Framework",
+      "provider": "Laravel",
+      "availability": "External",
+      "status": "Current",
+      "summary": "A separate Laravel framework implemented in Go.",
+      "necessity": "An alternative language framework; PHP packages are not interchangeable.",
+      "aliases": "golang framework",
+      "sources": [
+        {
+          "label": "Laravel Go",
+          "url": "https://laravel.com/go"
+        }
+      ],
+      "related": [],
+      "verifiedAt": "2026-12-07"
+    }
+  ]
+}

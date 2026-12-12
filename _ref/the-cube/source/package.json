@@ -1,0 +1,23 @@
+{
+  "name": "anatomy-of-laravel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/server.mjs",
+    "build": "node scripts/build.mjs",
+    "catalog": "node scripts/extract-catalog.mjs",
+    "test": "node --test tests/*.test.js",
+    "watch": "node scripts/bundle.mjs --watch"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "linkedom": "0.18.15"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}
